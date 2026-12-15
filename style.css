@@ -1,702 +1,392 @@
-/* =========================================
-   NATIONAL POPULIST PARTY - CORE THEME
-   White Major | Black Heavy | Yellow Accents
-   ========================================= */
-:root {
-    --white: #FFFFFF;
-    --off-white: #F5F5F7;
-    --black: #0B0B0D;
-    --charcoal: #1A1A1E;
-    --yellow: #FFD000;
-    --yellow-hover: #E5BA00;
-    --border-gray: #E0E0E5;
-    --text-gray: #4A4A52;
+// =========================================
+// NATIONAL POPULIST PARTY - INTERACTIVE JS
+// =========================================
+
+// 1. SMOOTH SCROLLING
+function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+// 2. HERO SIGNUP FORM & LIVE MEMBER COUNTER
+const heroForm = document.getElementById('heroForm');
+const heroFormMsg = document.getElementById('heroFormMsg');
+const memberCountEl = document.getElementById('memberCount');
+let memberCount = 148920;
+
+if (heroForm) {
+    heroForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        memberCount++;
+        memberCountEl.textContent = memberCount.toLocaleString();
+        heroFormMsg.textContent = "WELCOME TO THE MOVEMENT! Your registration under Alexander Volkov is confirmed.";
+        heroForm.reset();
+    });
 }
 
-body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--white);
-    color: var(--black);
-    line-height: 1.6;
+// 3. LIVE DIGITAL MEMBER ID CARD GENERATOR + PNG DOWNLOAD
+const cardNameInput = document.getElementById('cardNameInput');
+const cardRegionInput = document.getElementById('cardRegionInput');
+const cardRankInput = document.getElementById('cardRankInput');
+
+const displayCardName = document.getElementById('displayCardName');
+const displayCardRegion = document.getElementById('displayCardRegion');
+const displayCardRank = document.getElementById('displayCardRank');
+const displayCardId = document.getElementById('displayCardId');
+
+if (cardNameInput) {
+    cardNameInput.addEventListener('input', () => {
+        displayCardName.textContent = cardNameInput.value.trim().toUpperCase() || 'CITIZEN PATRIOT';
+    });
+}
+if (cardRegionInput) {
+    cardRegionInput.addEventListener('input', () => {
+        displayCardRegion.textContent = cardRegionInput.value.trim().toUpperCase() || 'NATIONAL HQ';
+    });
+}
+if (cardRankInput) {
+    cardRankInput.addEventListener('change', () => {
+        displayCardRank.textContent = cardRankInput.value;
+    });
 }
 
-h1, h2, h3, h4, .top-banner, .btn-black, .btn-yellow {
-    font-family: 'Oswald', sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+function generateNewId() {
+    const randomNum = Math.floor(10000 + Math.random() * 90000);
+    displayCardId.textContent = `ID #NPP-${randomNum}`;
+    memberCount++;
+    memberCountEl.textContent = memberCount.toLocaleString();
 }
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 24px;
+function downloadMemberCardPNG() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 800;
+    canvas.height = 460;
+    const ctx = canvas.getContext('2d');
+
+    // Black Background & Yellow Border
+    ctx.fillStyle = '#0B0B0D';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#FFD000';
+    ctx.lineWidth = 12;
+    ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
+
+    // Header
+    ctx.fillStyle = '#FFD000';
+    ctx.font = 'bold 34px Arial, sans-serif';
+    ctx.fillText('NATIONAL POPULIST PARTY', 48, 82);
+    ctx.fillStyle = '#AAAAAA';
+    ctx.font = 'bold 18px Arial, sans-serif';
+    ctx.fillText('OFFICIAL CITIZEN CREDENTIAL', 48, 112);
+
+    ctx.strokeStyle = '#333333';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(48, 135);
+    ctx.lineTo(752, 135);
+    ctx.stroke();
+
+    // Member Name
+    ctx.fillStyle = '#999999';
+    ctx.font = 'bold 16px Arial, sans-serif';
+    ctx.fillText('MEMBER NAME', 48, 175);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 42px Arial, sans-serif';
+    ctx.fillText(displayCardName.textContent, 48, 222);
+
+    // Chapter & Rank
+    ctx.fillStyle = '#999999';
+    ctx.font = 'bold 16px Arial, sans-serif';
+    ctx.fillText('CHAPTER', 48, 280);
+    ctx.fillText('STATUS / RANK', 420, 280);
+
+    ctx.fillStyle = '#FFD000';
+    ctx.font = 'bold 26px Arial, sans-serif';
+    ctx.fillText(displayCardRegion.textContent, 48, 315);
+    ctx.fillText(displayCardRank.textContent, 420, 315);
+
+    // Footer
+    ctx.strokeStyle = '#333333';
+    ctx.beginPath();
+    ctx.moveTo(48, 360);
+    ctx.lineTo(752, 360);
+    ctx.stroke();
+
+    ctx.fillStyle = '#CCCCCC';
+    ctx.font = 'bold 18px Arial, sans-serif';
+    ctx.fillText('AUTHORIZED BY: ALEXANDER VOLKOV', 48, 405);
+    ctx.fillStyle = '#FFD000';
+    ctx.fillText(displayCardId.textContent, 560, 405);
+
+    const link = document.createElement('a');
+    link.download = `NPP-Member-ID-${displayCardName.textContent.replace(/\s+/g, '-')}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
 }
 
-/* BUTTONS */
-.btn-black {
-    background: var(--black);
-    color: var(--white);
-    border: 2px solid var(--black);
-    padding: 12px 24px;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s;
-}
-.btn-black:hover {
-    background: var(--yellow);
-    color: var(--black);
-    border-color: var(--yellow);
-}
+// 4. POPULIST ALIGNMENT QUIZ & RANK UNLOCK
+function calculateQuiz() {
+    const q1 = parseInt(document.getElementById('q1').value, 10);
+    const q2 = parseInt(document.getElementById('q2').value, 10);
+    const q3 = parseInt(document.getElementById('q3').value, 10);
+    const score = q1 + q2 + q3;
 
-.btn-yellow {
-    background: var(--yellow);
-    color: var(--black);
-    border: 2px solid var(--yellow);
-    padding: 12px 24px;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s;
-}
-.btn-yellow:hover {
-    background: var(--black);
-    color: var(--yellow);
-    border-color: var(--yellow);
-}
-.full-width { width: 100%; }
-
-/* TOP URGENT BANNER */
-.top-banner {
-    background: var(--black);
-    color: var(--white);
-    text-align: center;
-    padding: 10px 16px;
-    font-size: 0.9rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
-    border-bottom: 3px solid var(--yellow);
-}
-.banner-btn {
-    background: var(--yellow);
-    color: var(--black);
-    padding: 4px 12px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 0.85rem;
-}
-
-/* NAVBAR & IBISPAINT LOGO SLOT */
-.navbar {
-    background: var(--white);
-    border-bottom: 2px solid var(--black);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-.nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 14px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.logo-box {
-    width: 240px;
-    height: 68px;
-    border: 2px dashed var(--black);
-    background: var(--off-white);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-.placeholder-tag {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: var(--black);
-}
-.placeholder-sub {
-    font-size: 0.7rem;
-    color: var(--text-gray);
-}
-.nav-links {
-    display: flex;
-    gap: 28px;
-}
-.nav-links a {
-    text-decoration: none;
-    color: var(--black);
-    font-family: 'Oswald', sans-serif;
-    font-weight: 700;
-    font-size: 1.05rem;
-    transition: 0.2s;
-}
-.nav-links a:hover {
-    color: #B89600;
-}
-
-/* HERO SECTION */
-.hero {
-    background: var(--white);
-    padding: 70px 24px;
-    text-align: center;
-    border-bottom: 4px solid var(--black);
-}
-.hero-content {
-    max-width: 850px;
-    margin: 0 auto;
-}
-.hero-art-slot {
-    width: 160px;
-    height: 160px;
-    margin: 0 auto 24px;
-    border: 2px dashed var(--black);
-    background: var(--off-white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Oswald', sans-serif;
-    font-size: 0.85rem;
-    padding: 10px;
-}
-.hero-badge {
-    display: inline-block;
-    background: var(--black);
-    color: var(--yellow);
-    padding: 6px 16px;
-    font-family: 'Oswald', sans-serif;
-    font-weight: 700;
-    margin-bottom: 16px;
-}
-.hero h1 {
-    font-size: 3.6rem;
-    line-height: 1.08;
-    margin-bottom: 18px;
-}
-.hero p {
-    font-size: 1.15rem;
-    color: var(--text-gray);
-    margin-bottom: 30px;
-}
-.hero-signup {
-    display: grid;
-    grid-template-columns: 1fr 1fr 0.7fr auto;
-    gap: 10px;
-    background: var(--off-white);
-    padding: 14px;
-    border: 2px solid var(--black);
-}
-.hero-signup input {
-    padding: 12px;
-    border: 1px solid #CCC;
-    font-size: 0.95rem;
-}
-.form-feedback {
-    margin-top: 12px;
-    font-weight: 700;
-    color: var(--black);
-}
-
-/* STATS BAR */
-.stats-bar {
-    background: var(--black);
-    color: var(--white);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    text-align: center;
-    padding: 36px 24px;
-    border-bottom: 4px solid var(--yellow);
-}
-.stat-item h2 {
-    color: var(--yellow);
-    font-size: 2.6rem;
-}
-.stat-item p {
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-/* LEADER BIO SECTION */
-.leader-section {
-    padding: 80px 0;
-    background: var(--white);
-}
-.split-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 48px;
-    align-items: center;
-}
-.art-placeholder-tall {
-    width: 100%;
-    height: 480px;
-    background: var(--off-white);
-    border: 3px dashed var(--black);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
-    font-family: 'Oswald', sans-serif;
-}
-.section-tag {
-    display: inline-block;
-    background: var(--yellow);
-    color: var(--black);
-    padding: 4px 12px;
-    font-family: 'Oswald', sans-serif;
-    font-weight: 700;
-    font-size: 0.85rem;
-    margin-bottom: 10px;
-}
-.leader-bio h2 {
-    font-size: 3rem;
-    margin-bottom: 14px;
-}
-.lead-quote {
-    font-size: 1.2rem;
-    font-weight: 700;
-    border-left: 5px solid var(--yellow);
-    padding-left: 16px;
-    margin-bottom: 18px;
-}
-.bio-highlights {
-    margin: 20px 0 28px 20px;
-}
-.bio-highlights li {
-    margin-bottom: 10px;
-}
-
-/* PLATFORM PILLARS */
-.platform-section {
-    padding: 80px 0;
-    background: var(--off-white);
-    border-top: 2px solid var(--black);
-    border-bottom: 2px solid var(--black);
-}
-.section-header {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto 48px;
-}
-.section-header h2 {
-    font-size: 2.8rem;
-}
-.platform-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-.pillar-card {
-    background: var(--white);
-    border: 2px solid var(--black);
-    padding: 28px;
-    transition: 0.2s;
-}
-.pillar-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 6px 6px 0px var(--black);
-}
-.pillar-num {
-    background: var(--black);
-    color: var(--yellow);
-    display: inline-block;
-    padding: 4px 10px;
-    font-family: 'Oswald', sans-serif;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
-.pillar-card h3 {
-    font-size: 1.4rem;
-    margin-bottom: 8px;
-}
-/* CITIZEN ACTION HUB (BLACK BLOCK SECTION) */
-.hub-section {
-    background: var(--black);
-    color: var(--white);
-    padding: 80px 0;
-    border-bottom: 4px solid var(--yellow);
-}
-.light-text h2 {
-    color: var(--white);
-}
-.light-text p {
-    color: #CCCCCC;
-}
-.hub-grid.two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-}
-.hub-card {
-    background: var(--charcoal);
-    border: 2px solid #333;
-    padding: 32px;
-}
-.hub-card h3 {
-    color: var(--yellow);
-    font-size: 1.5rem;
-    margin-bottom: 8px;
-}
-.hub-card p {
-    color: #CCCCCC;
-    margin-bottom: 20px;
-    font-size: 0.95rem;
-}
-
-/* MEMBER ID GENERATOR */
-.id-controls {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-.id-controls input, .id-controls select {
-    padding: 12px;
-    background: var(--white);
-    border: 2px solid var(--black);
-    font-weight: 600;
-}
-.id-card-preview {
-    background: linear-gradient(135deg, #111111 0%, #222226 100%);
-    border: 2px solid var(--yellow);
-    padding: 20px;
-    margin-bottom: 18px;
-    color: var(--white);
-}
-.id-card-top {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    border-bottom: 1px solid #444;
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-}
-.id-logo-mini {
-    width: 48px;
-    height: 48px;
-    border: 1px dashed var(--yellow);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.7rem;
-    color: var(--yellow);
-}
-.id-card-top strong {
-    display: block;
-    font-family: 'Oswald', sans-serif;
-    letter-spacing: 1px;
-    color: var(--yellow);
-}
-.id-card-top span {
-    font-size: 0.75rem;
-    color: #AAA;
-}
-.id-label {
-    font-size: 0.65rem !important;
-    color: #999 !important;
-    margin-bottom: 2px !important;
-    letter-spacing: 1px;
-}
-.id-card-body h4 {
-    font-size: 1.5rem;
-    color: var(--white);
-    margin-bottom: 12px;
-}
-.id-meta {
-    display: flex;
-    justify-content: space-between;
-}
-.id-meta span {
-    font-weight: 700;
-    font-size: 0.9rem;
-    color: var(--yellow);
-}
-.id-card-footer {
-    border-top: 1px solid #444;
-    margin-top: 14px;
-    padding-top: 10px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.72rem;
-    color: #BBB;
-}
-
-/* LIVE POLL */
-.poll-options {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 16px;
-}
-.poll-btn {
-    background: var(--white);
-    color: var(--black);
-    border: 2px solid var(--white);
-    padding: 14px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s;
-    text-align: left;
-}
-.poll-btn:hover, .poll-btn.voted {
-    background: var(--yellow);
-    border-color: var(--yellow);
-    color: var(--black);
-}
-.poll-note {
-    font-size: 0.85rem !important;
-    color: var(--yellow) !important;
-}
-
-/* STOREFRONT */
-.store-section {
-    padding: 80px 0;
-    background: var(--white);
-}
-.store-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 40px;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-.store-header h2 {
-    font-size: 2.8rem;
-}
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-}
-.product-card {
-    border: 2px solid var(--black);
-    background: var(--white);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-.product-img-slot {
-    height: 220px;
-    background: var(--off-white);
-    border-bottom: 2px solid var(--black);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 16px;
-    font-family: 'Oswald', sans-serif;
-    font-size: 0.9rem;
-    color: var(--text-gray);
-}
-.product-info {
-    padding: 20px;
-}
-.badge-yellow, .badge-black {
-    display: inline-block;
-    padding: 3px 8px;
-    font-family: 'Oswald', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-.badge-yellow { background: var(--yellow); color: var(--black); }
-.badge-black { background: var(--black); color: var(--white); }
-.product-info h3 {
-    font-size: 1.2rem;
-    margin-bottom: 8px;
-}
-.product-info p {
-    font-size: 0.9rem;
-    color: var(--text-gray);
-    margin-bottom: 16px;
-}
-.product-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid var(--border-gray);
-    padding-top: 14px;
-}
-.price {
-    font-family: 'Oswald', sans-serif;
-    font-size: 1.35rem;
-    font-weight: 700;
-}
-
-/* SLIDE-OUT CART DRAWER */
-.cart-drawer {
-    position: fixed;
-    top: 0;
-    right: -400px;
-    width: 380px;
-    max-width: 100%;
-    height: 100vh;
-    background: var(--white);
-    border-left: 4px solid var(--black);
-    z-index: 999;
-    display: flex;
-    flex-direction: column;
-    transition: right 0.3s ease;
-    box-shadow: -8px 0 24px rgba(0,0,0,0.25);
-}
-.cart-drawer.open { right: 0; }
-.cart-header {
-    background: var(--black);
-    color: var(--white);
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.close-btn {
-    background: none;
-    border: none;
-    color: var(--yellow);
-    font-size: 2rem;
-    cursor: pointer;
-}
-.cart-items {
-    flex: 1;
-    padding: 20px;
-    overflow-y: auto;
-}
-.cart-item-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border-gray);
-    padding: 12px 0;
-}
-.cart-footer {
-    padding: 20px;
-    background: var(--off-white);
-    border-top: 2px solid var(--black);
-}
-.cart-total-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 1.2rem;
-    margin-bottom: 14px;
-}
-
-/* DONATION MODAL */
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.8);
-    z-index: 1000;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-.modal.open { display: flex; }
-.modal-content {
-    background: var(--white);
-    border: 4px solid var(--black);
-    max-width: 500px;
-    width: 100%;
-    padding: 32px;
-    position: relative;
-}
-.close-modal {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    background: none;
-    border: none;
-    font-size: 1.8rem;
-    cursor: pointer;
-}
-.donate-amounts {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin: 20px 0;
-}
-.amt-btn {
-    padding: 14px;
-    border: 2px solid var(--black);
-    background: var(--white);
-    font-family: 'Oswald', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 700;
-    cursor: pointer;
-}
-.amt-btn.active, .amt-btn:hover {
-    background: var(--yellow);
-}
-.selected-amt-text {
-    margin-bottom: 16px;
-    font-size: 1.1rem;
-}
-
-/* FOOTER */
-.footer {
-    background: var(--black);
-    color: var(--white);
-    padding: 60px 0 30px;
-    border-top: 5px solid var(--yellow);
-}
-.footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 40px;
-    margin-bottom: 40px;
-}
-.footer-logo-box {
-    border-color: var(--yellow);
-    background: var(--charcoal);
-    margin-bottom: 16px;
-}
-.footer-logo-box .placeholder-tag { color: var(--yellow); }
-.footer h4 {
-    color: var(--yellow);
-    margin-bottom: 14px;
-}
-.footer ul { list-style: none; }
-.footer ul li { margin-bottom: 8px; }
-.footer a {
-    color: #CCC;
-    text-decoration: none;
-}
-.footer a:hover { color: var(--yellow); }
-.footer-bottom {
-    text-align: center;
-    padding: 0 24px;
-}
-.footer-bottom p {
-    display: inline-block;
-    border: 1px solid #555;
-    padding: 10px 20px;
-    font-size: 0.75rem;
-    color: #AAA;
-}
-
-/* RESPONSIVE */
-@media (max-width: 900px) {
-    .hero-signup, .stats-bar, .split-grid, .platform-grid, .hub-grid.two-col, .product-grid, .footer-grid {
-        grid-template-columns: 1fr;
+    let unlockedRank = 'VANGUARD MEMBER';
+    if (score >= 85) {
+        unlockedRank = 'VOLKOV VANGUARD ELITE';
+    } else if (score >= 50) {
+        unlockedRank = 'CHAPTER ORGANIZER';
     }
-    .nav-links { display: none; }
-    .hero h1 { font-size: 2.5rem; }
+
+    document.getElementById('quizBox').style.display = 'none';
+    document.getElementById('quizResultBox').style.display = 'block';
+    document.getElementById('quizScoreText').textContent = `${score}% POPULIST ALIGNMENT`;
+    document.getElementById('quizRankMsg').textContent = `Rank Unlocked: ${unlockedRank} (Automatically applied to your ID Card!)`;
+
+    // Apply unlocked rank directly to ID Card
+    cardRankInput.value = unlockedRank;
+    displayCardRank.textContent = unlockedRank;
+}
+
+function resetQuiz() {
+    document.getElementById('quizBox').style.display = 'block';
+    document.getElementById('quizResultBox').style.display = 'none';
+}
+
+// 5. CUSTOM RALLY POSTER GENERATOR + PNG DOWNLOAD
+const posterCityInput = document.getElementById('posterCityInput');
+const posterSloganInput = document.getElementById('posterSloganInput');
+const displayPosterCity = document.getElementById('displayPosterCity');
+const displayPosterSlogan = document.getElementById('displayPosterSlogan');
+
+if (posterCityInput) {
+    posterCityInput.addEventListener('input', () => {
+        displayPosterCity.textContent = posterCityInput.value.trim().toUpperCase() || 'NATIONAL CHAPTER';
+    });
+}
+if (posterSloganInput) {
+    posterSloganInput.addEventListener('change', () => {
+        displayPosterSlogan.textContent = posterSloganInput.value;
+    });
+}
+
+function downloadPosterPNG() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 800;
+    canvas.height = 1000;
+    const ctx = canvas.getContext('2d');
+
+    // Black Poster Base & Yellow Frame
+    ctx.fillStyle = '#0B0B0D';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#FFD000';
+    ctx.lineWidth = 24;
+    ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
+
+    ctx.textAlign = 'center';
+
+    // Top Party Title
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 34px Arial, sans-serif';
+    ctx.fillText('NATIONAL POPULIST PARTY', 400, 140);
+
+    // Main Slogan
+    ctx.fillStyle = '#FFD000';
+    ctx.font = 'bold 64px Arial, sans-serif';
+    const words = displayPosterSlogan.textContent.split(' ');
+    if (words.length > 2) {
+        ctx.fillText(words.slice(0, 2).join(' '), 400, 340);
+        ctx.fillText(words.slice(2).join(' '), 400, 420);
+    } else {
+        ctx.fillText(displayPosterSlogan.textContent, 400, 380);
+    }
+
+    // Yellow Banner Stripe
+    ctx.fillStyle = '#FFD000';
+    ctx.fillRect(80, 520, 640, 90);
+    ctx.fillStyle = '#0B0B0D';
+    ctx.font = 'bold 36px Arial, sans-serif';
+    ctx.fillText('STAND WITH ALEXANDER VOLKOV', 400, 578);
+
+    // Chapter City
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 46px Arial, sans-serif';
+    ctx.fillText(displayPosterCity.textContent, 400, 740);
+
+    ctx.fillStyle = '#AAAAAA';
+    ctx.font = 'bold 22px Arial, sans-serif';
+    ctx.fillText('OFFICIAL GRASSROOTS RALLY DIVISION', 400, 880);
+
+    const link = document.createElement('a');
+    link.download = `Volkov-Rally-Poster-${displayPosterCity.textContent.replace(/\s+/g, '-')}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+}
+
+// 6. LIVE PLATFORM PRIORITY POLL
+let pollVotes =;
+let hasVoted = false;
+
+function castVote(index) {
+    if (hasVoted) {
+        document.getElementById('pollFeedback').textContent = "You have already cast your official citizen vote!";
+        return;
+    }
+    pollVotes[index] += 15;
+    hasVoted = true;
+
+    const total = pollVotes.reduce((a, b) => a + b, 0);
+    const buttons = document.querySelectorAll('.poll-btn');
+
+    pollVotes.forEach((count, i) => {
+        const pct = Math.round((count / total) * 100);
+        document.getElementById(`poll-pct-${i}`).textContent = `${pct}%`;
+        if (i === index) buttons[i].classList.add('voted');
+    });
+
+    document.getElementById('pollFeedback').textContent = "VOTE RECORDED! Thank you for shaping Day One priorities.";
+}
+
+// 7. OFFICIAL CAMPAIGN STORE & SLIDE-OUT CART
+let cart = [];
+
+function toggleCart() {
+    document.getElementById('cartDrawer').classList.toggle('open');
+}
+
+function addToCart(name, price) {
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({ name, price, qty: 1 });
+    }
+    updateCartUI();
+    document.getElementById('cartDrawer').classList.add('open');
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+}
+
+function updateCartUI() {
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartCountEl = document.getElementById('cartCount');
+    const cartTotalTopEl = document.getElementById('cartTotalTop');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    let totalQty = 0;
+    let totalCost = 0;
+
+    if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<p class="empty-msg">Your campaign cart is currently empty.</p>';
+    } else {
+        cartItemsEl.innerHTML = cart.map((item, idx) => {
+            totalQty += item.qty;
+            totalCost += item.price * item.qty;
+            return `
+                <div class="cart-item-row">
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small>$${item.price.toFixed(2)} x ${item.qty}</small>
+    const buttons = document.querySelectorAll('.poll-btn');
+
+    pollVotes.forEach((count, i) => {
+        const pct = Math.round((count / total) * 100);
+        document.getElementById(`poll-pct-${i}`).textContent = `${pct}%`;
+        if (i === index) buttons[i].classList.add('voted');
+    });
+
+    document.getElementById('pollFeedback').textContent = "VOTE RECORDED! Thank you for shaping Day One priorities.";
+}
+
+// 7. OFFICIAL CAMPAIGN STORE & SLIDE-OUT CART
+let cart = [];
+
+function toggleCart() {
+    document.getElementById('cartDrawer').classList.toggle('open');
+}
+
+function addToCart(name, price) {
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({ name, price, qty: 1 });
+    }
+    updateCartUI();
+    document.getElementById('cartDrawer').classList.add('open');
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+}
+
+function updateCartUI() {
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartCountEl = document.getElementById('cartCount');
+    const cartTotalTopEl = document.getElementById('cartTotalTop');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    let totalQty = 0;
+    let totalCost = 0;
+
+    if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<p class="empty-msg">Your campaign cart is currently empty.</p>';
+    } else {
+        cartItemsEl.innerHTML = cart.map((item, idx) => {
+            totalQty += item.qty;
+            totalCost += item.price * item.qty;
+            return `
+                <div class="cart-item-row">
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small>$${item.price.toFixed(2)} x ${item.qty}</small>
+                    </div>
+                    <button class="btn-black" style="padding:4px 10px;" onclick="removeFromCart(${idx})">X</button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    cartCountEl.textContent = totalQty;
+    cartTotalTopEl.textContent = totalCost;
+    cartTotalEl.textContent = totalCost.toFixed(2);
+}
+
+function checkoutCart() {
+    if (cart.length === 0) {
+        alert("Your campaign cart is empty!");
+        return;
+    }
+    alert("Thank you for supporting the National Populist Party! Your order summary has been prepared.");
+    cart = [];
+    updateCartUI();
+    toggleCart();
+}
+
+// 8. GRASSROOTS DONATION MODAL
+let currentDonation = 35;
+
+function openDonateModal() {
+    document.getElementById('donateModal').classList.add('open');
+}
+
+function closeDonateModal() {
+    document.getElementById('donateModal').classList.remove('open');
+}
+
+function selectAmount(amount) {
+    currentDonation = amount;
+    document.getElementById('selectedDonation').textContent = amount;
+    document.querySelectorAll('.amt-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent === `$${amount}`) btn.classList.add('active');
+    });
+}
+
+function submitDonation() {
+    alert(`Thank you for your $${currentDonation} grassroots contribution to Alexander Volkov and the National Populist Party!`);
+    closeDonateModal();
 }
