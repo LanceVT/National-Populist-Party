@@ -18,8 +18,8 @@ if (heroForm) {
     heroForm.addEventListener('submit', function(e) {
         e.preventDefault();
         memberCount++;
-        memberCountEl.textContent = memberCount.toLocaleString();
-        heroFormMsg.textContent = "WELCOME TO THE MOVEMENT! Your registration under Alexander Volkov is confirmed.";
+        if (memberCountEl) memberCountEl.textContent = memberCount.toLocaleString();
+        if (heroFormMsg) heroFormMsg.textContent = "WELCOME TO THE MOVEMENT! Your registration under Alexander Volkov is confirmed.";
         heroForm.reset();
     });
 }
@@ -52,75 +52,87 @@ if (cardRankInput) {
 
 function generateNewId() {
     const randomNum = Math.floor(10000 + Math.random() * 90000);
-    displayCardId.textContent = `ID #NPP-${randomNum}`;
+    if (displayCardId) displayCardId.textContent = `ID #NPP-${randomNum}`;
     memberCount++;
-    memberCountEl.textContent = memberCount.toLocaleString();
+    if (memberCountEl) memberCountEl.textContent = memberCount.toLocaleString();
+}
+
+// UNIVERSAL MOBILE + DESKTOP PNG DOWNLOAD HELPER
+function triggerDownload(canvas, filename) {
+    canvas.toBlob(function(blob) {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }, 'image/png');
 }
 
 function downloadMemberCardPNG() {
+    const nameText = displayCardName ? displayCardName.textContent : 'CITIZEN PATRIOT';
+    const regionText = displayCardRegion ? displayCardRegion.textContent : 'NATIONAL HQ';
+    const rankText = displayCardRank ? displayCardRank.textContent : 'FOUNDING PATRIOT';
+    const idText = displayCardId ? displayCardId.textContent : 'ID #NPP-88412';
+
     const canvas = document.createElement('canvas');
     canvas.width = 800;
     canvas.height = 460;
     const ctx = canvas.getContext('2d');
 
-    // Black Background & Yellow Border
-    ctx.fillStyle = '#0B0B0D';
+    ctx.fillStyle = '#0C0D10';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = '#FFD000';
+    ctx.strokeStyle = '#F5C400';
     ctx.lineWidth = 12;
     ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
 
-    // Header
-    ctx.fillStyle = '#FFD000';
+    ctx.fillStyle = '#F5C400';
     ctx.font = 'bold 34px Arial, sans-serif';
     ctx.fillText('NATIONAL POPULIST PARTY', 48, 82);
-    ctx.fillStyle = '#AAAAAA';
+    ctx.fillStyle = '#9CA3AF';
     ctx.font = 'bold 18px Arial, sans-serif';
     ctx.fillText('OFFICIAL CITIZEN CREDENTIAL', 48, 112);
 
-    ctx.strokeStyle = '#333333';
+    ctx.strokeStyle = '#2E323B';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(48, 135);
     ctx.lineTo(752, 135);
     ctx.stroke();
 
-    // Member Name
-    ctx.fillStyle = '#999999';
+    ctx.fillStyle = '#9CA3AF';
     ctx.font = 'bold 16px Arial, sans-serif';
     ctx.fillText('MEMBER NAME', 48, 175);
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 42px Arial, sans-serif';
-    ctx.fillText(displayCardName.textContent, 48, 222);
+    ctx.fillText(nameText, 48, 222);
 
-    // Chapter & Rank
-    ctx.fillStyle = '#999999';
+    ctx.fillStyle = '#9CA3AF';
     ctx.font = 'bold 16px Arial, sans-serif';
     ctx.fillText('CHAPTER', 48, 280);
     ctx.fillText('STATUS / RANK', 420, 280);
 
-    ctx.fillStyle = '#FFD000';
+    ctx.fillStyle = '#F5C400';
     ctx.font = 'bold 26px Arial, sans-serif';
-    ctx.fillText(displayCardRegion.textContent, 48, 315);
-    ctx.fillText(displayCardRank.textContent, 420, 315);
+    ctx.fillText(regionText, 48, 315);
+    ctx.fillText(rankText, 420, 315);
 
-    // Footer
-    ctx.strokeStyle = '#333333';
+    ctx.strokeStyle = '#2E323B';
     ctx.beginPath();
     ctx.moveTo(48, 360);
     ctx.lineTo(752, 360);
     ctx.stroke();
 
-    ctx.fillStyle = '#CCCCCC';
+    ctx.fillStyle = '#D1D5DB';
     ctx.font = 'bold 18px Arial, sans-serif';
     ctx.fillText('AUTHORIZED BY: ALEXANDER VOLKOV', 48, 405);
-    ctx.fillStyle = '#FFD000';
-    ctx.fillText(displayCardId.textContent, 560, 405);
+    ctx.fillStyle = '#F5C400';
+    ctx.fillText(idText, 560, 405);
 
-    const link = document.createElement('a');
-    link.download = `NPP-Member-ID-${displayCardName.textContent.replace(/\s+/g, '-')}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
+    triggerDownload(canvas, `NPP-Member-ID-${nameText.replace(/\s+/g, '-')}.png`);
 }
 
 // 4. POPULIST ALIGNMENT QUIZ & RANK UNLOCK
@@ -140,11 +152,10 @@ function calculateQuiz() {
     document.getElementById('quizBox').style.display = 'none';
     document.getElementById('quizResultBox').style.display = 'block';
     document.getElementById('quizScoreText').textContent = `${score}% POPULIST ALIGNMENT`;
-    document.getElementById('quizRankMsg').textContent = `Rank Unlocked: ${unlockedRank} (Automatically applied to your ID Card!)`;
+    document.getElementById('quizRankMsg').textContent = `Rank Unlocked: ${unlockedRank} (Applied to your ID Card!)`;
 
-    // Apply unlocked rank directly to ID Card
-    cardRankInput.value = unlockedRank;
-    displayCardRank.textContent = unlockedRank;
+    if (cardRankInput) cardRankInput.value = unlockedRank;
+    if (displayCardRank) displayCardRank.textContent = unlockedRank;
 }
 
 function resetQuiz() {
@@ -170,59 +181,53 @@ if (posterSloganInput) {
 }
 
 function downloadPosterPNG() {
+    const sloganText = displayPosterSlogan ? displayPosterSlogan.textContent : 'WORKERS OVER ELITES';
+    const cityText = displayPosterCity ? displayPosterCity.textContent : 'NATIONAL CHAPTER';
+
     const canvas = document.createElement('canvas');
     canvas.width = 800;
     canvas.height = 1000;
     const ctx = canvas.getContext('2d');
 
-    // Black Poster Base & Yellow Frame
-    ctx.fillStyle = '#0B0B0D';
+    ctx.fillStyle = '#0C0D10';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = '#FFD000';
+    ctx.strokeStyle = '#F5C400';
     ctx.lineWidth = 24;
     ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
 
     ctx.textAlign = 'center';
-
-    // Top Party Title
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 34px Arial, sans-serif';
     ctx.fillText('NATIONAL POPULIST PARTY', 400, 140);
 
-    // Main Slogan
-    ctx.fillStyle = '#FFD000';
+    ctx.fillStyle = '#F5C400';
     ctx.font = 'bold 64px Arial, sans-serif';
-    const words = displayPosterSlogan.textContent.split(' ');
+    const words = sloganText.split(' ');
     if (words.length > 2) {
         ctx.fillText(words.slice(0, 2).join(' '), 400, 340);
         ctx.fillText(words.slice(2).join(' '), 400, 420);
     } else {
-        ctx.fillText(displayPosterSlogan.textContent, 400, 380);
+        ctx.fillText(sloganText, 400, 380);
     }
 
-    // Yellow Banner Stripe
-    ctx.fillStyle = '#FFD000';
+    ctx.fillStyle = '#F5C400';
     ctx.fillRect(80, 520, 640, 90);
-    ctx.fillStyle = '#0B0B0D';
+    ctx.fillStyle = '#0C0D10';
     ctx.font = 'bold 36px Arial, sans-serif';
     ctx.fillText('STAND WITH ALEXANDER VOLKOV', 400, 578);
 
-    // Chapter City
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 46px Arial, sans-serif';
-    ctx.fillText(displayPosterCity.textContent, 400, 740);
+    ctx.fillText(cityText, 400, 740);
 
-    ctx.fillStyle = '#AAAAAA';
+    ctx.fillStyle = '#9CA3AF';
     ctx.font = 'bold 22px Arial, sans-serif';
     ctx.fillText('OFFICIAL GRASSROOTS RALLY DIVISION', 400, 880);
 
-    const link = document.createElement('a');
-    link.download = `Volkov-Rally-Poster-${displayPosterCity.textContent.replace(/\s+/g, '-')}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
+    triggerDownload(canvas, `Volkov-Rally-Poster-${cityText.replace(/\s+/g, '-')}.png`);
 }
 
-// 6. LIVE PLATFORM PRIORITY POLL
+// 6. LIVE PLATFORM PRIORITY POLL (FIXED ARRAY SYNTAX)
 let pollVotes =;
 let hasVoted = false;
 
@@ -240,7 +245,7 @@ function castVote(index) {
     pollVotes.forEach((count, i) => {
         const pct = Math.round((count / total) * 100);
         document.getElementById(`poll-pct-${i}`).textContent = `${pct}%`;
-        if (i === index) buttons[i].classList.add('voted');
+        if (i === index && buttons[i]) buttons[i].classList.add('voted');
     });
 
     document.getElementById('pollFeedback').textContent = "VOTE RECORDED! Thank you for shaping Day One priorities.";
@@ -276,32 +281,37 @@ function updateCartUI() {
     const cartTotalEl = document.getElementById('cartTotal');
 
     let totalQty = 0;
-    let totalCost = 0;
+    ctx.fillText('OFFICIAL GRASSROOTS RALLY DIVISION', 400, 880);
 
-    if (cart.length === 0) {
-        cartItemsEl.innerHTML = '<p class="empty-msg">Your campaign cart is currently empty.</p>';
-    } else {
-        cartItemsEl.innerHTML = cart.map((item, idx) => {
-            totalQty += item.qty;
-            totalCost += item.price * item.qty;
-            return `
-                <div class="cart-item-row">
-                    <div>
-                        <strong>${item.name}</strong><br>
-                        <small>$${item.price.toFixed(2)} x ${item.qty}</small>
+    triggerDownload(canvas, `Volkov-Rally-Poster-${cityText.replace(/\s+/g, '-')}.png`);
+}
+
+// 6. LIVE PLATFORM PRIORITY POLL
+let pollVotes = new Array(42, 31, 19, 8);
+let hasVoted = false;
+
+function castVote(index) {
+    if (hasVoted) {
+        document.getElementById('pollFeedback').textContent = "You have already cast your official citizen vote!";
+        return;
+    }
+    pollVotes[index] += 15;
+    hasVoted = true;
+
+    const total = pollVotes.reduce((a, b) => a + b, 0);
     const buttons = document.querySelectorAll('.poll-btn');
 
     pollVotes.forEach((count, i) => {
         const pct = Math.round((count / total) * 100);
         document.getElementById(`poll-pct-${i}`).textContent = `${pct}%`;
-        if (i === index) buttons[i].classList.add('voted');
+        if (i === index && buttons[i]) buttons[i].classList.add('voted');
     });
 
     document.getElementById('pollFeedback').textContent = "VOTE RECORDED! Thank you for shaping Day One priorities.";
 }
 
 // 7. OFFICIAL CAMPAIGN STORE & SLIDE-OUT CART
-let cart = [];
+let cart = new Array();
 
 function toggleCart() {
     document.getElementById('cartDrawer').classList.toggle('open');
@@ -361,7 +371,7 @@ function checkoutCart() {
         return;
     }
     alert("Thank you for supporting the National Populist Party! Your order summary has been prepared.");
-    cart = [];
+    cart = new Array();
     updateCartUI();
     toggleCart();
 }
@@ -390,11 +400,8 @@ function submitDonation() {
     alert(`Thank you for your $${currentDonation} grassroots contribution to Alexander Volkov and the National Populist Party!`);
     closeDonateModal();
 }
-// =========================================
-// 9. INSTANT CODE-GENERATED DOWNLOADS
-// =========================================
 
-// A. GENERATE 1080x1920 PHONE WALLPAPER
+// 9. INSTANT CODE-GENERATED DIGITAL ARMORY DOWNLOADS
 function generateWallpaperPNG() {
     const c = document.createElement('canvas');
     c.width = 1080;
@@ -403,7 +410,6 @@ function generateWallpaperPNG() {
 
     ctx.fillStyle = '#0C0D10';
     ctx.fillRect(0, 0, c.width, c.height);
-
     ctx.strokeStyle = '#F5C400';
     ctx.lineWidth = 28;
     ctx.strokeRect(45, 45, c.width - 90, c.height - 90);
@@ -433,7 +439,6 @@ function generateWallpaperPNG() {
     triggerDownload(c, 'Volkov-NPP-Phone-Wallpaper.png');
 }
 
-// B. GENERATE PRINTABLE RECRUITMENT FLYER
 function generateFlyerPNG() {
     const c = document.createElement('canvas');
     c.width = 1200;
@@ -442,7 +447,6 @@ function generateFlyerPNG() {
 
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, c.width, c.height);
-
     ctx.fillStyle = '#0C0D10';
     ctx.fillRect(0, 0, 1200, 320);
     ctx.fillStyle = '#F5C400';
@@ -480,7 +484,6 @@ function generateFlyerPNG() {
     triggerDownload(c, 'NPP-Printable-Rally-Flyer.png');
 }
 
-// C. GENERATE 4-BADGE STICKER SHEET
 function generateStickerSheetPNG() {
     const c = document.createElement('canvas');
     c.width = 1200;
@@ -490,12 +493,12 @@ function generateStickerSheetPNG() {
     ctx.fillStyle = '#F4F4F6';
     ctx.fillRect(0, 0, c.width, c.height);
 
-    const stickers = [
+    const stickers = new Array(
         { x: 60, y: 60, bg: '#0C0D10', fg: '#F5C400', top: 'VOLKOV 2026', sub: 'FOR THE PEOPLE' },
         { x: 630, y: 60, bg: '#F5C400', fg: '#0C0D10', top: 'NATIONAL POPULIST', sub: 'WORKERS FIRST' },
         { x: 60, y: 630, bg: '#F5C400', fg: '#0C0D10', top: 'NATION & FAMILY', sub: 'ALEXANDER VOLKOV' },
         { x: 630, y: 630, bg: '#0C0D10', fg: '#FFFFFF', top: 'ZERO PAC MONEY', sub: '100% GRASSROOTS' }
-    ];
+    );
 
     ctx.textAlign = 'center';
     stickers.forEach(s => {
@@ -513,11 +516,4 @@ function generateStickerSheetPNG() {
     });
 
     triggerDownload(c, 'Volkov-NPP-Sticker-Sheet.png');
-}
-
-function triggerDownload(canvas, filename) {
-    const link = document.createElement('a');
-    link.download = filename;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
 }
