@@ -264,7 +264,7 @@ function downloadPosterPNG() {
     triggerDownload(canvas, 'Volkov-Rally-Poster.png');
 }
 
-let pollVotes =;
+let pollVotes = new Array(42, 31, 19, 8);
 let hasVoted = false;
 
 function castVote(index) {
