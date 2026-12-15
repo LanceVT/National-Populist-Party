@@ -1,14 +1,8 @@
-// =========================================
-// NATIONAL POPULIST PARTY - INTERACTIVE JS
-// =========================================
-
-// 1. SMOOTH SCROLLING
 function scrollToSection(id) {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
 }
 
-// 2. HERO SIGNUP FORM & LIVE MEMBER COUNTER
 const heroForm = document.getElementById('heroForm');
 const heroFormMsg = document.getElementById('heroFormMsg');
 const memberCountEl = document.getElementById('memberCount');
@@ -24,11 +18,9 @@ if (heroForm) {
     });
 }
 
-// 3. LIVE DIGITAL MEMBER ID CARD GENERATOR + PNG DOWNLOAD
 const cardNameInput = document.getElementById('cardNameInput');
 const cardRegionInput = document.getElementById('cardRegionInput');
 const cardRankInput = document.getElementById('cardRankInput');
-
 const displayCardName = document.getElementById('displayCardName');
 const displayCardRegion = document.getElementById('displayCardRegion');
 const displayCardRank = document.getElementById('displayCardRank');
@@ -57,19 +49,27 @@ function generateNewId() {
     if (memberCountEl) memberCountEl.textContent = memberCount.toLocaleString();
 }
 
-// UNIVERSAL MOBILE + DESKTOP PNG DOWNLOAD HELPER
 function triggerDownload(canvas, filename) {
-    canvas.toBlob(function(blob) {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-    }, 'image/png');
+    const dataUrl = canvas.toDataURL('image/png');
+    const link = document.createElement('a');
+    link.href = dataUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    const existingModal = document.getElementById('pngPreviewOverlay');
+    if (existingModal) existingModal.remove();
+
+    const overlay = document.createElement('div');
+    overlay.id = 'pngPreviewOverlay';
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;';
+    overlay.innerHTML = `
+        <p style="color:#F5C400;font-family:sans-serif;font-weight:bold;margin-bottom:12px;">YOUR OFFICIAL IMAGE IS READY — LONG-PRESS OR RIGHT-CLICK TO SAVE</p>
+        <img src="${dataUrl}" style="max-width:90%;max-height:70vh;border:3px solid #F5C400;margin-bottom:16px;" />
+        <button onclick="document.getElementById('pngPreviewOverlay').remove()" style="background:#F5C400;color:#000;border:none;padding:12px 28px;font-weight:bold;font-size:16px;cursor:pointer;">CLOSE PREVIEW</button>
+    `;
+    document.body.appendChild(overlay);
 }
 
 function downloadMemberCardPNG() {
@@ -84,10 +84,10 @@ function downloadMemberCardPNG() {
     const ctx = canvas.getContext('2d');
 
     ctx.fillStyle = '#0C0D10';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, 800, 460);
     ctx.strokeStyle = '#F5C400';
     ctx.lineWidth = 12;
-    ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
+    ctx.strokeRect(16, 16, 768, 428);
 
     ctx.fillStyle = '#F5C400';
     ctx.font = 'bold 34px Arial, sans-serif';
@@ -132,10 +132,9 @@ function downloadMemberCardPNG() {
     ctx.fillStyle = '#F5C400';
     ctx.fillText(idText, 560, 405);
 
-    triggerDownload(canvas, `NPP-Member-ID-${nameText.replace(/\s+/g, '-')}.png`);
+    triggerDownload(canvas, 'NPP-Member-ID.png');
 }
 
-// 4. POPULIST ALIGNMENT QUIZ & RANK UNLOCK
 function calculateQuiz() {
     const q1 = parseInt(document.getElementById('q1').value, 10);
     const q2 = parseInt(document.getElementById('q2').value, 10);
@@ -143,11 +142,8 @@ function calculateQuiz() {
     const score = q1 + q2 + q3;
 
     let unlockedRank = 'VANGUARD MEMBER';
-    if (score >= 85) {
-        unlockedRank = 'VOLKOV VANGUARD ELITE';
-    } else if (score >= 50) {
-        unlockedRank = 'CHAPTER ORGANIZER';
-    }
+    if (score >= 85) unlockedRank = 'VOLKOV VANGUARD ELITE';
+    else if (score >= 50) unlockedRank = 'CHAPTER ORGANIZER';
 
     document.getElementById('quizBox').style.display = 'none';
     document.getElementById('quizResultBox').style.display = 'block';
@@ -163,7 +159,6 @@ function resetQuiz() {
     document.getElementById('quizResultBox').style.display = 'none';
 }
 
-// 5. CUSTOM RALLY POSTER GENERATOR + PNG DOWNLOAD
 const posterCityInput = document.getElementById('posterCityInput');
 const posterSloganInput = document.getElementById('posterSloganInput');
 const displayPosterCity = document.getElementById('displayPosterCity');
@@ -190,10 +185,10 @@ function downloadPosterPNG() {
     const ctx = canvas.getContext('2d');
 
     ctx.fillStyle = '#0C0D10';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, 800, 1000);
     ctx.strokeStyle = '#F5C400';
     ctx.lineWidth = 24;
-    ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
+    ctx.strokeRect(30, 30, 740, 940);
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#FFFFFF';
@@ -224,69 +219,9 @@ function downloadPosterPNG() {
     ctx.font = 'bold 22px Arial, sans-serif';
     ctx.fillText('OFFICIAL GRASSROOTS RALLY DIVISION', 400, 880);
 
-    triggerDownload(canvas, `Volkov-Rally-Poster-${cityText.replace(/\s+/g, '-')}.png`);
+    triggerDownload(canvas, 'Volkov-Rally-Poster.png');
 }
 
-// 6. LIVE PLATFORM PRIORITY POLL (FIXED ARRAY SYNTAX)
-let pollVotes =;
-let hasVoted = false;
-
-function castVote(index) {
-    if (hasVoted) {
-        document.getElementById('pollFeedback').textContent = "You have already cast your official citizen vote!";
-        return;
-    }
-    pollVotes[index] += 15;
-    hasVoted = true;
-
-    const total = pollVotes.reduce((a, b) => a + b, 0);
-    const buttons = document.querySelectorAll('.poll-btn');
-
-    pollVotes.forEach((count, i) => {
-        const pct = Math.round((count / total) * 100);
-        document.getElementById(`poll-pct-${i}`).textContent = `${pct}%`;
-        if (i === index && buttons[i]) buttons[i].classList.add('voted');
-    });
-
-    document.getElementById('pollFeedback').textContent = "VOTE RECORDED! Thank you for shaping Day One priorities.";
-}
-
-// 7. OFFICIAL CAMPAIGN STORE & SLIDE-OUT CART
-let cart = [];
-
-function toggleCart() {
-    document.getElementById('cartDrawer').classList.toggle('open');
-}
-
-function addToCart(name, price) {
-    const existing = cart.find(item => item.name === name);
-    if (existing) {
-        existing.qty++;
-    } else {
-        cart.push({ name, price, qty: 1 });
-    }
-    updateCartUI();
-    document.getElementById('cartDrawer').classList.add('open');
-}
-
-function removeFromCart(index) {
-    cart.splice(index, 1);
-    updateCartUI();
-}
-
-function updateCartUI() {
-    const cartItemsEl = document.getElementById('cartItems');
-    const cartCountEl = document.getElementById('cartCount');
-    const cartTotalTopEl = document.getElementById('cartTotalTop');
-    const cartTotalEl = document.getElementById('cartTotal');
-
-    let totalQty = 0;
-    ctx.fillText('OFFICIAL GRASSROOTS RALLY DIVISION', 400, 880);
-
-    triggerDownload(canvas, `Volkov-Rally-Poster-${cityText.replace(/\s+/g, '-')}.png`);
-}
-
-// 6. LIVE PLATFORM PRIORITY POLL
 let pollVotes = new Array(42, 31, 19, 8);
 let hasVoted = false;
 
@@ -297,20 +232,16 @@ function castVote(index) {
     }
     pollVotes[index] += 15;
     hasVoted = true;
-
     const total = pollVotes.reduce((a, b) => a + b, 0);
     const buttons = document.querySelectorAll('.poll-btn');
-
     pollVotes.forEach((count, i) => {
         const pct = Math.round((count / total) * 100);
         document.getElementById(`poll-pct-${i}`).textContent = `${pct}%`;
         if (i === index && buttons[i]) buttons[i].classList.add('voted');
     });
-
     document.getElementById('pollFeedback').textContent = "VOTE RECORDED! Thank you for shaping Day One priorities.";
 }
 
-// 7. OFFICIAL CAMPAIGN STORE & SLIDE-OUT CART
 let cart = new Array();
 
 function toggleCart() {
@@ -319,11 +250,8 @@ function toggleCart() {
 
 function addToCart(name, price) {
     const existing = cart.find(item => item.name === name);
-    if (existing) {
-        existing.qty++;
-    } else {
-        cart.push({ name, price, qty: 1 });
-    }
+    if (existing) existing.qty++;
+    else cart.push({ name, price, qty: 1 });
     updateCartUI();
     document.getElementById('cartDrawer').classList.add('open');
 }
@@ -335,10 +263,64 @@ function removeFromCart(index) {
 
 function updateCartUI() {
     const cartItemsEl = document.getElementById('cartItems');
-    const cartCountEl = document.getElementById('cartCount');
-    const cartTotalTopEl = document.getElementById('cartTotalTop');
-    const cartTotalEl = document.getElementById('cartTotal');
+    let totalQty = 0;
+    let totalCost = 0;
 
+    if (cart.length === 0) {
+    ctx.fillText('STAND WITH ALEXANDER VOLKOV', 400, 578);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 46px Arial, sans-serif';
+    ctx.fillText(cityText, 400, 740);
+
+    ctx.fillStyle = '#9CA3AF';
+    ctx.font = 'bold 22px Arial, sans-serif';
+    ctx.fillText('OFFICIAL GRASSROOTS RALLY DIVISION', 400, 880);
+
+    triggerDownload(canvas, 'Volkov-Rally-Poster.png');
+}
+
+let pollVotes = new Array(42, 31, 19, 8);
+let hasVoted = false;
+
+function castVote(index) {
+    if (hasVoted) {
+        document.getElementById('pollFeedback').textContent = "You have already cast your official citizen vote!";
+        return;
+    }
+    pollVotes[index] += 15;
+    hasVoted = true;
+    const total = pollVotes.reduce((a, b) => a + b, 0);
+    const buttons = document.querySelectorAll('.poll-btn');
+    pollVotes.forEach((count, i) => {
+        const pct = Math.round((count / total) * 100);
+        document.getElementById(`poll-pct-${i}`).textContent = `${pct}%`;
+        if (i === index && buttons[i]) buttons[i].classList.add('voted');
+    });
+    document.getElementById('pollFeedback').textContent = "VOTE RECORDED! Thank you for shaping Day One priorities.";
+}
+
+let cart = new Array();
+
+function toggleCart() {
+    document.getElementById('cartDrawer').classList.toggle('open');
+}
+
+function addToCart(name, price) {
+    const existing = cart.find(item => item.name === name);
+    if (existing) existing.qty++;
+    else cart.push({ name, price, qty: 1 });
+    updateCartUI();
+    document.getElementById('cartDrawer').classList.add('open');
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+}
+
+function updateCartUI() {
+    const cartItemsEl = document.getElementById('cartItems');
     let totalQty = 0;
     let totalCost = 0;
 
@@ -348,21 +330,12 @@ function updateCartUI() {
         cartItemsEl.innerHTML = cart.map((item, idx) => {
             totalQty += item.qty;
             totalCost += item.price * item.qty;
-            return `
-                <div class="cart-item-row">
-                    <div>
-                        <strong>${item.name}</strong><br>
-                        <small>$${item.price.toFixed(2)} x ${item.qty}</small>
-                    </div>
-                    <button class="btn-black" style="padding:4px 10px;" onclick="removeFromCart(${idx})">X</button>
-                </div>
-            `;
+            return `<div class="cart-item-row"><div><strong>${item.name}</strong><br><small>$${item.price.toFixed(2)} x ${item.qty}</small></div><button class="btn-black" style="padding:4px 10px;" onclick="removeFromCart(${idx})">X</button></div>`;
         }).join('');
     }
-
-    cartCountEl.textContent = totalQty;
-    cartTotalTopEl.textContent = totalCost;
-    cartTotalEl.textContent = totalCost.toFixed(2);
+    document.getElementById('cartCount').textContent = totalQty;
+    document.getElementById('cartTotalTop').textContent = totalCost;
+    document.getElementById('cartTotal').textContent = totalCost.toFixed(2);
 }
 
 function checkoutCart() {
@@ -376,17 +349,9 @@ function checkoutCart() {
     toggleCart();
 }
 
-// 8. GRASSROOTS DONATION MODAL
 let currentDonation = 35;
-
-function openDonateModal() {
-    document.getElementById('donateModal').classList.add('open');
-}
-
-function closeDonateModal() {
-    document.getElementById('donateModal').classList.remove('open');
-}
-
+function openDonateModal() { document.getElementById('donateModal').classList.add('open'); }
+function closeDonateModal() { document.getElementById('donateModal').classList.remove('open'); }
 function selectAmount(amount) {
     currentDonation = amount;
     document.getElementById('selectedDonation').textContent = amount;
@@ -395,125 +360,65 @@ function selectAmount(amount) {
         if (btn.textContent === `$${amount}`) btn.classList.add('active');
     });
 }
-
 function submitDonation() {
     alert(`Thank you for your $${currentDonation} grassroots contribution to Alexander Volkov and the National Populist Party!`);
     closeDonateModal();
 }
 
-// 9. INSTANT CODE-GENERATED DIGITAL ARMORY DOWNLOADS
 function generateWallpaperPNG() {
     const c = document.createElement('canvas');
-    c.width = 1080;
-    c.height = 1920;
+    c.width = 1080; c.height = 1920;
     const ctx = c.getContext('2d');
-
-    ctx.fillStyle = '#0C0D10';
-    ctx.fillRect(0, 0, c.width, c.height);
-    ctx.strokeStyle = '#F5C400';
-    ctx.lineWidth = 28;
-    ctx.strokeRect(45, 45, c.width - 90, c.height - 90);
-
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#F5C400';
-    ctx.font = 'bold 46px Arial, sans-serif';
+    ctx.fillStyle = '#0C0D10'; ctx.fillRect(0, 0, 1080, 1920);
+    ctx.strokeStyle = '#F5C400'; ctx.lineWidth = 28; ctx.strokeRect(45, 45, 990, 1830);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#F5C400'; ctx.font = 'bold 46px Arial, sans-serif';
     ctx.fillText('NATIONAL POPULIST PARTY', 540, 520);
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 115px Arial, sans-serif';
-    ctx.fillText('WORKERS', 540, 760);
-    ctx.fillText('OVER', 540, 890);
-    ctx.fillStyle = '#F5C400';
-    ctx.fillText('ELITES.', 540, 1020);
-
-    ctx.fillStyle = '#F5C400';
-    ctx.fillRect(140, 1140, 800, 110);
-    ctx.fillStyle = '#0C0D10';
-    ctx.font = 'bold 46px Arial, sans-serif';
+    ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 115px Arial, sans-serif';
+    ctx.fillText('WORKERS', 540, 760); ctx.fillText('OVER', 540, 890);
+    ctx.fillStyle = '#F5C400'; ctx.fillText('ELITES.', 540, 1020);
+    ctx.fillStyle = '#F5C400'; ctx.fillRect(140, 1140, 800, 110);
+    ctx.fillStyle = '#0C0D10'; ctx.font = 'bold 46px Arial, sans-serif';
     ctx.fillText('ALEXANDER VOLKOV', 540, 1212);
-
-    ctx.fillStyle = '#9CA3AF';
-    ctx.font = 'bold 30px Arial, sans-serif';
-    ctx.fillText('SOVEREIGNTY • INDUSTRY • FAMILY', 540, 1420);
-
-    triggerDownload(c, 'Volkov-NPP-Phone-Wallpaper.png');
+    triggerDownload(c, 'Volkov-NPP-Wallpaper.png');
 }
 
 function generateFlyerPNG() {
     const c = document.createElement('canvas');
-    c.width = 1200;
-    c.height = 1600;
+    c.width = 1200; c.height = 1600;
     const ctx = c.getContext('2d');
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, c.width, c.height);
-    ctx.fillStyle = '#0C0D10';
-    ctx.fillRect(0, 0, 1200, 320);
-    ctx.fillStyle = '#F5C400';
-    ctx.fillRect(0, 320, 1200, 24);
-
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#F5C400';
-    ctx.font = 'bold 54px Arial, sans-serif';
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 1200, 1600);
+    ctx.fillStyle = '#0C0D10'; ctx.fillRect(0, 0, 1200, 320);
+    ctx.fillStyle = '#F5C400'; ctx.fillRect(0, 320, 1200, 24);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#F5C400'; ctx.font = 'bold 54px Arial, sans-serif';
     ctx.fillText('NATIONAL POPULIST PARTY', 600, 150);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 36px Arial, sans-serif';
-    ctx.fillText('OFFICIAL GRASSROOTS MOVEMENT', 600, 225);
-
-    ctx.fillStyle = '#0C0D10';
-    ctx.font = 'bold 88px Arial, sans-serif';
-    ctx.fillText('RECLAIM OUR', 600, 520);
-    ctx.fillText('NATION & JOBS.', 600, 625);
-
-    ctx.font = 'bold 38px Arial, sans-serif';
-    ctx.fillStyle = '#374151';
-    ctx.fillText('• Protect Domestic Manufacturing & Workers', 600, 780);
-    ctx.fillText('• Secure National Borders & Sovereignty', 600, 860);
-    ctx.fillText('• Zero Tax on Overtime Pay & Tips', 600, 940);
-    ctx.fillText('• Strict Term Limits & Anti-Lobbying Law', 600, 1020);
-
-    ctx.fillStyle = '#0C0D10';
-    ctx.fillRect(100, 1160, 1000, 260);
-    ctx.fillStyle = '#F5C400';
-    ctx.font = 'bold 56px Arial, sans-serif';
-    ctx.fillText('STAND WITH ALEXANDER VOLKOV', 600, 1270);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 34px Arial, sans-serif';
-    ctx.fillText('JOIN YOUR LOCAL CHAPTER TODAY', 600, 1345);
-
-    triggerDownload(c, 'NPP-Printable-Rally-Flyer.png');
+    ctx.fillStyle = '#0C0D10'; ctx.font = 'bold 88px Arial, sans-serif';
+    ctx.fillText('RECLAIM OUR NATION.', 600, 540);
+    ctx.fillStyle = '#0C0D10'; ctx.fillRect(100, 1160, 1000, 260);
+    ctx.fillStyle = '#F5C400'; ctx.font = 'bold 56px Arial, sans-serif';
+    ctx.fillText('STAND WITH ALEXANDER VOLKOV', 600, 1300);
+    triggerDownload(c, 'NPP-Rally-Flyer.png');
 }
 
 function generateStickerSheetPNG() {
     const c = document.createElement('canvas');
-    c.width = 1200;
-    c.height = 1200;
+    c.width = 1200; c.height = 1200;
     const ctx = c.getContext('2d');
-
-    ctx.fillStyle = '#F4F4F6';
-    ctx.fillRect(0, 0, c.width, c.height);
-
+    ctx.fillStyle = '#F4F4F6'; ctx.fillRect(0, 0, 1200, 1200);
     const stickers = new Array(
         { x: 60, y: 60, bg: '#0C0D10', fg: '#F5C400', top: 'VOLKOV 2026', sub: 'FOR THE PEOPLE' },
         { x: 630, y: 60, bg: '#F5C400', fg: '#0C0D10', top: 'NATIONAL POPULIST', sub: 'WORKERS FIRST' },
         { x: 60, y: 630, bg: '#F5C400', fg: '#0C0D10', top: 'NATION & FAMILY', sub: 'ALEXANDER VOLKOV' },
         { x: 630, y: 630, bg: '#0C0D10', fg: '#FFFFFF', top: 'ZERO PAC MONEY', sub: '100% GRASSROOTS' }
     );
-
     ctx.textAlign = 'center';
     stickers.forEach(s => {
-        ctx.fillStyle = s.bg;
-        ctx.fillRect(s.x, s.y, 510, 510);
-        ctx.strokeStyle = '#0C0D10';
-        ctx.lineWidth = 14;
-        ctx.strokeRect(s.x, s.y, 510, 510);
-
-        ctx.fillStyle = s.fg;
-        ctx.font = 'bold 46px Arial, sans-serif';
+        ctx.fillStyle = s.bg; ctx.fillRect(s.x, s.y, 510, 510);
+        ctx.fillStyle = s.fg; ctx.font = 'bold 46px Arial, sans-serif';
         ctx.fillText(s.top, s.x + 255, s.y + 230);
         ctx.font = 'bold 32px Arial, sans-serif';
         ctx.fillText(s.sub, s.x + 255, s.y + 305);
     });
-
-    triggerDownload(c, 'Volkov-NPP-Sticker-Sheet.png');
+    triggerDownload(c, 'Volkov-Sticker-Sheet.png');
 }
+
+    
