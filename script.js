@@ -1,14 +1,11 @@
-/* =========================================================
-   CUSTOM IBISPAINT ART INJECTOR (ADD YOUR FILENAMES HERE)
-   ========================================================= */
 const CUSTOM_ART = {
-    navbarLogo: '',       // e.g. 'logo.png'
-    heroEmblem: '',       // e.g. 'emblem.png'
-    volkovPortrait: '',   // e.g. 'volkov.png'
-    merchCap: '',         // e.g. 'cap.png'
-    merchHoodie: '',      // e.g. 'hoodie.png'
-    merchFlag: '',        // e.g. 'flag.png'
-    merchStickers: ''     // e.g. 'stickers.png'
+    navbarLogo: '',
+    heroEmblem: '',
+    volkovPortrait: '',
+    merchCap: '',
+    merchHoodie: '',
+    merchFlag: '',
+    merchStickers: ''
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -117,7 +114,6 @@ function triggerDownload(canvas, filename) {
     `;
     document.body.appendChild(overlay);
 }
-
 function downloadMemberCardPNG() {
     const nameText = displayCardName ? displayCardName.textContent : 'CITIZEN PATRIOT';
     const regionText = displayCardRegion ? displayCardRegion.textContent : 'NATIONAL HQ';
@@ -242,55 +238,6 @@ function downloadPosterPNG() {
     ctx.fillText('NATIONAL POPULIST PARTY', 400, 140);
 
     ctx.fillStyle = '#F5C400';
-tContent = `${score}% POPULIST ALIGNMENT`;
-    document.getElementById('quizRankMsg').textContent = `Rank Unlocked: ${unlockedRank} (Applied to your ID Card!)`;
-
-    if (cardRankInput) cardRankInput.value = unlockedRank;
-    if (displayCardRank) displayCardRank.textContent = unlockedRank;
-}
-
-function resetQuiz() {
-    document.getElementById('quizBox').style.display = 'block';
-    document.getElementById('quizResultBox').style.display = 'none';
-}
-
-const posterCityInput = document.getElementById('posterCityInput');
-const posterSloganInput = document.getElementById('posterSloganInput');
-const displayPosterCity = document.getElementById('displayPosterCity');
-const displayPosterSlogan = document.getElementById('displayPosterSlogan');
-
-if (posterCityInput) {
-    posterCityInput.addEventListener('input', () => {
-        displayPosterCity.textContent = posterCityInput.value.trim().toUpperCase() || 'NATIONAL CHAPTER';
-    });
-}
-if (posterSloganInput) {
-    posterSloganInput.addEventListener('change', () => {
-        displayPosterSlogan.textContent = posterSloganInput.value;
-    });
-}
-
-function downloadPosterPNG() {
-    const sloganText = displayPosterSlogan ? displayPosterSlogan.textContent : 'WORKERS OVER ELITES';
-    const cityText = displayPosterCity ? displayPosterCity.textContent : 'NATIONAL CHAPTER';
-
-    const canvas = document.createElement('canvas');
-    canvas.width = 800;
-    canvas.height = 1000;
-    const ctx = canvas.getContext('2d');
-
-    ctx.fillStyle = '#0C0D10';
-    ctx.fillRect(0, 0, 800, 1000);
-    ctx.strokeStyle = '#F5C400';
-    ctx.lineWidth = 24;
-    ctx.strokeRect(30, 30, 740, 940);
-
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 34px Arial, sans-serif';
-    ctx.fillText('NATIONAL POPULIST PARTY', 400, 140);
-
-    ctx.fillStyle = '#F5C400';
     ctx.font = 'bold 64px Arial, sans-serif';
     const words = sloganText.split(' ');
     if (words.length > 2) {
@@ -336,8 +283,7 @@ function castVote(index) {
     });
     document.getElementById('pollFeedback').textContent = "VOTE RECORDED! Thank you for shaping Day One priorities.";
 }
-
-let cart = [];
+let cart = new Array();
 
 function toggleCart() {
     document.getElementById('cartDrawer').classList.toggle('open');
@@ -381,7 +327,7 @@ function checkoutCart() {
         return;
     }
     alert("Thank you for supporting the National Populist Party! Your order summary has been prepared.");
-    cart = [];
+    cart = new Array();
     updateCartUI();
     toggleCart();
 }
@@ -441,12 +387,12 @@ function generateStickerSheetPNG() {
     c.width = 1200; c.height = 1200;
     const ctx = c.getContext('2d');
     ctx.fillStyle = '#F4F4F6'; ctx.fillRect(0, 0, 1200, 1200);
-    const stickers = [
+    const stickers = new Array(
         { x: 60, y: 60, bg: '#0C0D10', fg: '#F5C400', top: 'VOLKOV 2026', sub: 'FOR THE PEOPLE' },
         { x: 630, y: 60, bg: '#F5C400', fg: '#0C0D10', top: 'NATIONAL POPULIST', sub: 'WORKERS FIRST' },
         { x: 60, y: 630, bg: '#F5C400', fg: '#0C0D10', top: 'NATION & FAMILY', sub: 'ALEXANDER VOLKOV' },
         { x: 630, y: 630, bg: '#0C0D10', fg: '#FFFFFF', top: 'ZERO PAC MONEY', sub: '100% GRASSROOTS' }
-    ];
+    );
     ctx.textAlign = 'center';
     stickers.forEach(s => {
         ctx.fillStyle = s.bg; ctx.fillRect(s.x, s.y, 510, 510);
@@ -457,3 +403,4 @@ function generateStickerSheetPNG() {
     });
     triggerDownload(c, 'Volkov-Sticker-Sheet.png');
 }
+
