@@ -1,3 +1,49 @@
+/* =========================================================
+   CUSTOM IBISPAINT ART INJECTOR (ADD YOUR FILENAMES HERE)
+   ========================================================= */
+const CUSTOM_ART = {
+    navbarLogo: '',       // e.g. 'logo.png'
+    heroEmblem: '',       // e.g. 'emblem.png'
+    volkovPortrait: '',   // e.g. 'volkov.png'
+    merchCap: '',         // e.g. 'cap.png'
+    merchHoodie: '',      // e.g. 'hoodie.png'
+    merchFlag: '',        // e.g. 'flag.png'
+    merchStickers: ''     // e.g. 'stickers.png'
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (CUSTOM_ART.navbarLogo) {
+        const navSlot = document.querySelector('.logo-slot');
+        if (navSlot) navSlot.innerHTML = `<img src="${CUSTOM_ART.navbarLogo}" alt="NPP Logo" style="height:64px;width:auto;object-fit:contain;">`;
+        const miniLogo = document.querySelector('.id-logo-mini');
+        if (miniLogo) miniLogo.innerHTML = `<img src="${CUSTOM_ART.navbarLogo}" alt="NPP" style="width:100%;height:100%;object-fit:contain;">`;
+    }
+    if (CUSTOM_ART.heroEmblem) {
+        const heroSlot = document.querySelector('.hero-art-slot');
+        if (heroSlot) {
+            heroSlot.style.border = 'none';
+            heroSlot.style.background = 'transparent';
+            heroSlot.innerHTML = `<img src="${CUSTOM_ART.heroEmblem}" alt="Campaign Emblem" style="max-width:100%;max-height:100%;object-fit:contain;">`;
+        }
+    }
+    if (CUSTOM_ART.volkovPortrait) {
+        const bioSlot = document.querySelector('.art-placeholder-tall');
+        if (bioSlot) {
+            bioSlot.style.padding = '0';
+            bioSlot.style.border = '3px solid #0C0D10';
+            bioSlot.innerHTML = `<img src="${CUSTOM_ART.volkovPortrait}" alt="Alexander Volkov" style="width:100%;height:100%;object-fit:cover;">`;
+        }
+    }
+    const merchKeys = ['merchCap', 'merchHoodie', 'merchFlag', 'merchStickers'];
+    const merchSlots = document.querySelectorAll('.product-img-slot');
+    merchKeys.forEach((key, i) => {
+        if (CUSTOM_ART[key] && merchSlots[i]) {
+            merchSlots[i].style.padding = '0';
+            merchSlots[i].innerHTML = `<img src="${CUSTOM_ART[key]}" alt="Official Merch" style="width:100%;height:100%;object-fit:cover;">`;
+        }
+    });
+});
+
 function scrollToSection(id) {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -196,6 +242,55 @@ function downloadPosterPNG() {
     ctx.fillText('NATIONAL POPULIST PARTY', 400, 140);
 
     ctx.fillStyle = '#F5C400';
+tContent = `${score}% POPULIST ALIGNMENT`;
+    document.getElementById('quizRankMsg').textContent = `Rank Unlocked: ${unlockedRank} (Applied to your ID Card!)`;
+
+    if (cardRankInput) cardRankInput.value = unlockedRank;
+    if (displayCardRank) displayCardRank.textContent = unlockedRank;
+}
+
+function resetQuiz() {
+    document.getElementById('quizBox').style.display = 'block';
+    document.getElementById('quizResultBox').style.display = 'none';
+}
+
+const posterCityInput = document.getElementById('posterCityInput');
+const posterSloganInput = document.getElementById('posterSloganInput');
+const displayPosterCity = document.getElementById('displayPosterCity');
+const displayPosterSlogan = document.getElementById('displayPosterSlogan');
+
+if (posterCityInput) {
+    posterCityInput.addEventListener('input', () => {
+        displayPosterCity.textContent = posterCityInput.value.trim().toUpperCase() || 'NATIONAL CHAPTER';
+    });
+}
+if (posterSloganInput) {
+    posterSloganInput.addEventListener('change', () => {
+        displayPosterSlogan.textContent = posterSloganInput.value;
+    });
+}
+
+function downloadPosterPNG() {
+    const sloganText = displayPosterSlogan ? displayPosterSlogan.textContent : 'WORKERS OVER ELITES';
+    const cityText = displayPosterCity ? displayPosterCity.textContent : 'NATIONAL CHAPTER';
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 800;
+    canvas.height = 1000;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#0C0D10';
+    ctx.fillRect(0, 0, 800, 1000);
+    ctx.strokeStyle = '#F5C400';
+    ctx.lineWidth = 24;
+    ctx.strokeRect(30, 30, 740, 940);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 34px Arial, sans-serif';
+    ctx.fillText('NATIONAL POPULIST PARTY', 400, 140);
+
+    ctx.fillStyle = '#F5C400';
     ctx.font = 'bold 64px Arial, sans-serif';
     const words = sloganText.split(' ');
     if (words.length > 2) {
@@ -222,7 +317,7 @@ function downloadPosterPNG() {
     triggerDownload(canvas, 'Volkov-Rally-Poster.png');
 }
 
-let pollVotes = new Array(42, 31, 19, 8);
+let pollVotes =;
 let hasVoted = false;
 
 function castVote(index) {
@@ -242,65 +337,7 @@ function castVote(index) {
     document.getElementById('pollFeedback').textContent = "VOTE RECORDED! Thank you for shaping Day One priorities.";
 }
 
-let cart = new Array();
-
-function toggleCart() {
-    document.getElementById('cartDrawer').classList.toggle('open');
-}
-
-function addToCart(name, price) {
-    const existing = cart.find(item => item.name === name);
-    if (existing) existing.qty++;
-    else cart.push({ name, price, qty: 1 });
-    updateCartUI();
-    document.getElementById('cartDrawer').classList.add('open');
-}
-
-function removeFromCart(index) {
-    cart.splice(index, 1);
-    updateCartUI();
-}
-
-function updateCartUI() {
-    const cartItemsEl = document.getElementById('cartItems');
-    let totalQty = 0;
-    let totalCost = 0;
-
-    if (cart.length === 0) {
-    ctx.fillText('STAND WITH ALEXANDER VOLKOV', 400, 578);
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 46px Arial, sans-serif';
-    ctx.fillText(cityText, 400, 740);
-
-    ctx.fillStyle = '#9CA3AF';
-    ctx.font = 'bold 22px Arial, sans-serif';
-    ctx.fillText('OFFICIAL GRASSROOTS RALLY DIVISION', 400, 880);
-
-    triggerDownload(canvas, 'Volkov-Rally-Poster.png');
-}
-
-let pollVotes = new Array(42, 31, 19, 8);
-let hasVoted = false;
-
-function castVote(index) {
-    if (hasVoted) {
-        document.getElementById('pollFeedback').textContent = "You have already cast your official citizen vote!";
-        return;
-    }
-    pollVotes[index] += 15;
-    hasVoted = true;
-    const total = pollVotes.reduce((a, b) => a + b, 0);
-    const buttons = document.querySelectorAll('.poll-btn');
-    pollVotes.forEach((count, i) => {
-        const pct = Math.round((count / total) * 100);
-        document.getElementById(`poll-pct-${i}`).textContent = `${pct}%`;
-        if (i === index && buttons[i]) buttons[i].classList.add('voted');
-    });
-    document.getElementById('pollFeedback').textContent = "VOTE RECORDED! Thank you for shaping Day One priorities.";
-}
-
-let cart = new Array();
+let cart = [];
 
 function toggleCart() {
     document.getElementById('cartDrawer').classList.toggle('open');
@@ -344,7 +381,7 @@ function checkoutCart() {
         return;
     }
     alert("Thank you for supporting the National Populist Party! Your order summary has been prepared.");
-    cart = new Array();
+    cart = [];
     updateCartUI();
     toggleCart();
 }
@@ -404,12 +441,12 @@ function generateStickerSheetPNG() {
     c.width = 1200; c.height = 1200;
     const ctx = c.getContext('2d');
     ctx.fillStyle = '#F4F4F6'; ctx.fillRect(0, 0, 1200, 1200);
-    const stickers = new Array(
+    const stickers = [
         { x: 60, y: 60, bg: '#0C0D10', fg: '#F5C400', top: 'VOLKOV 2026', sub: 'FOR THE PEOPLE' },
         { x: 630, y: 60, bg: '#F5C400', fg: '#0C0D10', top: 'NATIONAL POPULIST', sub: 'WORKERS FIRST' },
         { x: 60, y: 630, bg: '#F5C400', fg: '#0C0D10', top: 'NATION & FAMILY', sub: 'ALEXANDER VOLKOV' },
         { x: 630, y: 630, bg: '#0C0D10', fg: '#FFFFFF', top: 'ZERO PAC MONEY', sub: '100% GRASSROOTS' }
-    );
+    ];
     ctx.textAlign = 'center';
     stickers.forEach(s => {
         ctx.fillStyle = s.bg; ctx.fillRect(s.x, s.y, 510, 510);
@@ -420,5 +457,3 @@ function generateStickerSheetPNG() {
     });
     triggerDownload(c, 'Volkov-Sticker-Sheet.png');
 }
-
-    
