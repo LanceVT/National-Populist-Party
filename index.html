@@ -36,9 +36,7 @@
 
     <section class="hero">
         <div class="hero-content">
-            <div class="hero-art-slot">
-                <span>[DROP CAMPAIGN EMBLEM / ARTWORK HERE]</span>
-            </div>
+            <div class="hero-art-slot"><span>[DROP CAMPAIGN EMBLEM / ARTWORK HERE]</span></div>
             <div class="hero-badge">THE PEOPLE'S MANDATE</div>
             <h1>PUTTING THE NATION &amp; ITS WORKERS FIRST.</h1>
             <p>Under the leadership of <strong>Alexander Volkov</strong>, the National Populist Party is reclaiming sovereignty, revitalizing industry, and restoring power to everyday citizens.</p>
@@ -105,12 +103,12 @@
             <div class="section-header light-text">
                 <span class="section-tag yellow-tag">GET INVOLVED &amp; CLAIM YOUR CREDENTIALS</span>
                 <h2>NPP CITIZEN ACTION HUB</h2>
-                <p>Generate your official digital membership card or vote on Day One priorities.</p>
+                <p>Take the alignment check to unlock elite ranks, download your PNG Member ID, or print custom rally posters.</p>
             </div>
             <div class="hub-grid two-col">
                 <div class="hub-card">
                     <h3>1. OFFICIAL MEMBER ID GENERATOR</h3>
-                    <p>Enter your name and chapter to generate a National Populist Party digital credential.</p>
+                    <p>Customize your credential and download it as a high-res PNG image to share.</p>
                     <div class="id-controls">
                         <input type="text" id="cardNameInput" placeholder="Your Full Name (e.g. John Doe)" maxlength="26">
                         <input type="text" id="cardRegionInput" placeholder="City / State Chapter" maxlength="24">
@@ -118,6 +116,7 @@
                             <option value="FOUNDING PATRIOT">Founding Patriot</option>
                             <option value="CHAPTER ORGANIZER">Chapter Organizer</option>
                             <option value="VANGUARD MEMBER">Vanguard Member</option>
+                            <option value="VOLKOV VANGUARD ELITE">Volkov Vanguard Elite (Quiz Unlock)</option>
                         </select>
                     </div>
                     <div class="id-card-preview" id="memberCard">
@@ -138,27 +137,27 @@
                             <span id="displayCardId">ID #NPP-88412</span>
                         </div>
                     </div>
-                    <button class="btn-yellow full-width" onclick="generateNewId()">GENERATE NEW ID &amp; CLAIM</button>
+                    <div class="btn-row">
+                        <button class="btn-black" onclick="generateNewId()">NEW SERIAL</button>
+                        <button class="btn-yellow" onclick="downloadMemberCardPNG()">DOWNLOAD PNG ID</button>
+                    </div>
                 </div>
 
                 <div class="hub-card">
-                    <h3>2. LIVE PLATFORM PRIORITY POLL</h3>
-                    <p>Vote on what Alexander Volkov should push on Day One in office. See real-time results.</p>
-                    <div class="poll-options" id="pollContainer">
-                        <button class="poll-btn" onclick="castVote(0)"><span>Manufacturing &amp; Tariff Protection</span><strong id="poll-pct-0">42%</strong></button>
-                        <button class="poll-btn" onclick="castVote(1)"><span>Immediate Border Enforcement</span><strong id="poll-pct-1">31%</strong></button>
-                        <button class="poll-btn" onclick="castVote(2)"><span>Eliminate Taxes on Overtime &amp; Workers</span><strong id="poll-pct-2">19%</strong></button>
-                        <button class="poll-btn" onclick="castVote(3)"><span>Term Limits &amp; Anti-Lobbying Law</span><strong id="poll-pct-3">8%</strong></button>
-                    </div>
-                    <p id="pollFeedback" class="poll-note">Click an option to cast your official citizen vote.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="store" class="store-section">
-        <div class="container">
-                                </div>
+                    <h3>2. POPULIST ALIGNMENT CHECK</h3>
+                    <p>Answer 3 questions to calculate your Volkov alignment score and unlock your rank.</p>
+                    <div id="quizBox">
+                        <div class="quiz-q">
+                            <p><strong>Q1:</strong> Strict tariffs on foreign imports to protect domestic factories?</p>
+                            <select id="q1" class="quiz-select">
+                                <option value="34">Yes — Protect domestic workers first</option>
+                                <option value="15">Only on select industries</option>
+                                <option value="0">No — Unrestricted free trade</option>
+                            </select>
+                        </div>
+                        <div class="quiz-q">
+                            <p><strong>Q2:</strong> Make overtime pay and worker tips 100% tax-free?</p>
+                                <div><p class="id-label">STATUS</p><span id="displayCardRank">FOUNDING PATRIOT</span></div>
                             </div>
                         </div>
                         <div class="id-card-footer">
@@ -166,12 +165,72 @@
                             <span id="displayCardId">ID #NPP-88412</span>
                         </div>
                     </div>
-                    <button class="btn-yellow full-width" onclick="generateNewId()">GENERATE NEW ID &amp; CLAIM</button>
+                    <div class="btn-row">
+                        <button class="btn-black" onclick="generateNewId()">NEW SERIAL</button>
+                        <button class="btn-yellow" onclick="downloadMemberCardPNG()">DOWNLOAD PNG ID</button>
+                    </div>
                 </div>
 
                 <div class="hub-card">
-                    <h3>2. LIVE PLATFORM PRIORITY POLL</h3>
-                    <p>Vote on what Alexander Volkov should push on Day One in office. See real-time results.</p>
+                    <h3>2. POPULIST ALIGNMENT CHECK</h3>
+                    <p>Answer 3 questions to calculate your Volkov alignment score and unlock your rank.</p>
+                    <div id="quizBox">
+                        <div class="quiz-q">
+                            <p><strong>Q1:</strong> Strict tariffs on foreign imports to protect domestic factories?</p>
+                            <select id="q1" class="quiz-select">
+                                <option value="34">Yes — Protect domestic workers first</option>
+                                <option value="15">Only on select industries</option>
+                                <option value="0">No — Unrestricted free trade</option>
+                            </select>
+                        </div>
+                        <div class="quiz-q">
+                            <p><strong>Q2:</strong> Make overtime pay and worker tips 100% tax-free?</p>
+                            <select id="q2" class="quiz-select">
+                                <option value="33">Yes — Let workers keep what they earn</option>
+                                <option value="15">Partial tax credit only</option>
+                                <option value="0">No — Keep current tax rates</option>
+                            </select>
+                        </div>
+                        <div class="quiz-q">
+                            <p><strong>Q3:</strong> Enforce strict term limits and ban corporate lobbying?</p>
+                            <select id="q3" class="quiz-select">
+                                <option value="33">Yes — Drain the bureaucracy immediately</option>
+                                <option value="15">Term limits only</option>
+                                <option value="0">No — Leave the system as is</option>
+                            </select>
+                        </div>
+                        <button class="btn-yellow full-width" onclick="calculateQuiz()">CALCULATE ALIGNMENT &amp; UNLOCK RANK</button>
+                    </div>
+                    <div id="quizResultBox" class="quiz-result" style="display:none;">
+                        <h4 id="quizScoreText">100% POPULIST ALIGNMENT</h4>
+                        <p id="quizRankMsg">Rank Unlocked: VOLKOV VANGUARD ELITE (Applied to your ID Card!)</p>
+                        <button class="btn-black" onclick="resetQuiz()">RETAKE CHECK</button>
+                    </div>
+                </div>
+
+                <div class="hub-card">
+                    <h3>3. CUSTOM RALLY POSTER GENERATOR</h3>
+                    <p>Print your city onto an official black-and-yellow Volkov rally poster and download it.</p>
+                    <div class="id-controls">
+                        <input type="text" id="posterCityInput" placeholder="Enter Your City (e.g. DETROIT, MI)" maxlength="24">
+                        <select id="posterSloganInput">
+                            <option value="WORKERS OVER ELITES">WORKERS OVER ELITES</option>
+                            <option value="RECLAIM OUR SOVEREIGNTY">RECLAIM OUR SOVEREIGNTY</option>
+                            <option value="NATION &amp; FAMILY FIRST">NATION &amp; FAMILY FIRST</option>
+                        </select>
+                    </div>
+                    <div class="poster-preview" id="posterPreviewBox">
+                        <span class="poster-top">NATIONAL POPULIST PARTY</span>
+                        <h4 id="displayPosterSlogan">WORKERS OVER ELITES</h4>
+                        <div class="poster-stripe">STAND WITH ALEXANDER VOLKOV</div>
+                        <span class="poster-city" id="displayPosterCity">NATIONAL CHAPTER</span>
+                    </div>
+                    <button class="btn-yellow full-width" onclick="downloadPosterPNG()">DOWNLOAD RALLY POSTER (.PNG)</button>
+                </div>
+
+                <div class="hub-card">
+                    <h3>4. LIVE PLATFORM PRIORITY POLL</h3>
+                    <p>Vote on what Alexander Volkov should push on Day One in office.</p>
                     <div class="poll-options" id="pollContainer">
                         <button class="poll-btn" onclick="castVote(0)"><span>Manufacturing &amp; Tariff Protection</span><strong id="poll-pct-0">42%</strong></button>
                         <button class="poll-btn" onclick="castVote(1)"><span>Immediate Border Enforcement</span><strong id="poll-pct-1">31%</strong></button>
@@ -221,6 +280,36 @@
                         <span class="badge-yellow">RALLY GEAR</span>
                         <h3>3x5 FT NATIONAL POPULIST FLAG</h3>
                         <p>Double-stitched weather-resistant banner with brass grommets.</p>
+                        <div class="product-bottom"><span class="price">$25.00</span><button class="btn-black" onclick="addToCart('3x5 Ft National Populist Flag', 25)">ADD TO CART</button></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-slot"><span>[DROP STICKER PACK ARTWORK HERE]</span></div>
+                    <div class="product-info">
+                        <span class="badge-black">STARTER PACK</span>
+                        <h3>VOLKOV 2026 BUMPER STICKER PACK (5x)</h3>
+                        <p>Vinyl weatherproof decals for trucks, laptops, and toolboxes.</p>
+                        <div class="product-bottom"><span class="price">$12.00</span><button class="btn-black" onclick="addToCart('Volkov 2026 Sticker Pack', 12)">ADD TO CART</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-header"><h3>CAMPAIGN CART</h3><button onclick="toggleCart()" class="close-btn">&times;</button></div>
+        <div id="cartItems" class="cart-items"><p class="empty-msg">Your campaign cart is currently empty.</p></div>
+        <div class="cart-footer">
+            <div class="cart-total-row"><span>TOTAL CONTRIBUTION:</span><strong>$<span id="cartTotal">0.00</span></strong></div>
+            <button class="btn-yellow full-width" onclick="checkoutCart()">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <div id="donateModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeDonateModal()">&times;</button>
+            <span class="section-tag">GRASSROOTS FUND</span>
+            <h2>FUEL THE POPULIST MOVEMENT</h2>
                         <div class="product-bottom"><span class="price">$25.00</span><button class="btn-black" onclick="addToCart('3x5 Ft National Populist Flag', 25)">ADD TO CART</button></div>
                     </div>
                 </div>
