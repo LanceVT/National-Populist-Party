@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Populist Party | Leadership Under Alexander Volkov</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <div class="top-banner">
+        <span>OFFICIAL HEADQUARTERS OF THE NATIONAL POPULIST PARTY — STAND WITH ALEXANDER VOLKOV</span>
+        <a href="#join" class="banner-btn">JOIN THE MOVEMENT</a>
+    </div>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo-slot" title="Replace with <img src='your-logo.png'>">
+                <div class="logo-box">
+                    <span class="placeholder-tag">[YOUR LOGO HERE]</span>
+                    <span class="placeholder-sub">ibisPaint PNG (240x70)</span>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#platform">PLATFORM</a>
+                <a href="#leader">ALEXANDER VOLKOV</a>
+                <a href="#interactive">CITIZEN HUB</a>
+                <a href="#store">OFFICIAL SHOP</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn-yellow" onclick="openDonateModal()">CONTRIBUTE</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-art-slot">
+                <span>[DROP CAMPAIGN EMBLEM / ARTWORK HERE]</span>
+            </div>
+            <div class="hero-badge">THE PEOPLE'S MANDATE</div>
+            <h1>PUTTING THE NATION &amp; ITS WORKERS FIRST.</h1>
+            <p>Under the leadership of <strong>Alexander Volkov</strong>, the National Populist Party is reclaiming sovereignty, revitalizing industry, and restoring power to everyday citizens.</p>
+            <form class="hero-signup" id="heroForm">
+                <input type="text" placeholder="Enter Full Name" required>
+                <input type="email" placeholder="Enter Email Address" required>
+                <input type="text" placeholder="ZIP / Postal Code" required>
+                <button type="submit" class="btn-black">STAND WITH VOLKOV</button>
+            </form>
+            <p id="heroFormMsg" class="form-feedback"></p>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stat-item"><h2 id="memberCount">148,920</h2><p>REGISTERED PATRIOTS</p></div>
+        <div class="stat-item"><h2>100%</h2><p>GRASSROOTS FUNDED</p></div>
+        <div class="stat-item"><h2>50</h2><p>REGIONAL CHAPTERS</p></div>
+        <div class="stat-item"><h2>ZERO</h2><p>CORPORATE PAC MONEY</p></div>
+    </section>
+
+    <section id="leader" class="leader-section">
+        <div class="container split-grid">
+            <div class="leader-art-frame">
+                <div class="art-placeholder-tall">
+                    <span>[DROP ALEXANDER VOLKOV PORTRAIT / ART HERE]</span>
+                    <small>Recommended: 600x750px PNG or JPG</small>
+                </div>
+            </div>
+            <div class="leader-bio">
+                <span class="section-tag">PARTY CHAIRMAN &amp; LEADER</span>
+                <h2>ALEXANDER VOLKOV</h2>
+                <p class="lead-quote">"A nation does not exist to serve global markets or entrenched elites. It exists to protect, elevate, and empower its own people."</p>
+                <p>Alexander Volkov founded the National Populist Party to give a voice to the forgotten backbone of the country—builders, farmers, small business owners, and working families.</p>
+                <ul class="bio-highlights">
+                    <li><strong>Economic Sovereignty:</strong> Protecting domestic jobs and ending unfair trade dependency.</li>
+                    <li><strong>Border &amp; National Security:</strong> Uncompromising defense of national sovereignty and law.</li>
+                    <li><strong>Anti-Corruption Reform:</strong> Term limits, lobbying bans, and full government transparency.</li>
+                </ul>
+                <button class="btn-black" onclick="scrollToSection('platform')">EXPLORE THE PLATFORM</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="platform" class="platform-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">OUR CONTRACT WITH THE PEOPLE</span>
+                <h2>THE NATIONAL POPULIST PLATFORM</h2>
+                <p>Clear principles. Zero compromise. Built for the future of our citizens.</p>
+            </div>
+            <div class="platform-grid">
+                <div class="pillar-card"><div class="pillar-num">01</div><h3>NATIONAL INDUSTRY</h3><p>Tariffs on foreign outsourcing and massive tax incentives for companies that build, hire, and manufacture at home.</p></div>
+                <div class="pillar-card"><div class="pillar-num">02</div><h3>SECURE BORDERS</h3><p>Complete enforcement of national borders, strict immigration controls, and prioritizing citizen welfare first.</p></div>
+                <div class="pillar-card"><div class="pillar-num">03</div><h3>ENERGY INDEPENDENCE</h3><p>Unlocking domestic energy reserves to slash utility bills, fuel costs, and manufacturing expenses immediately.</p></div>
+                <div class="pillar-card"><div class="pillar-num">04</div><h3>DRAIN THE BUREAUCRACY</h3><p>Dismantling unelected regulatory agencies and returning decision-making power directly to local communities.</p></div>
+                <div class="pillar-card"><div class="pillar-num">05</div><h3>FAMILY &amp; CULTURE</h3><p>Protecting parental rights, free speech, national heritage, and affordable housing for young families.</p></div>
+                <div class="pillar-card"><div class="pillar-num">06</div><h3>POPULIST TAX RELIEF</h3><p>Eliminating taxes on overtime pay and tips while closing loopholes exploited by multinational conglomerates.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="interactive" class="hub-section">
+        <div class="container">
+            <div class="section-header light-text">
+                <span class="section-tag yellow-tag">GET INVOLVED &amp; CLAIM YOUR CREDENTIALS</span>
+                <h2>NPP CITIZEN ACTION HUB</h2>
+                <p>Generate your official digital membership card or vote on Day One priorities.</p>
+            </div>
+            <div class="hub-grid two-col">
+                <div class="hub-card">
+                    <h3>1. OFFICIAL MEMBER ID GENERATOR</h3>
+                    <p>Enter your name and chapter to generate a National Populist Party digital credential.</p>
+                    <div class="id-controls">
+                        <input type="text" id="cardNameInput" placeholder="Your Full Name (e.g. John Doe)" maxlength="26">
+                        <input type="text" id="cardRegionInput" placeholder="City / State Chapter" maxlength="24">
+                        <select id="cardRankInput">
+                            <option value="FOUNDING PATRIOT">Founding Patriot</option>
+                            <option value="CHAPTER ORGANIZER">Chapter Organizer</option>
+                            <option value="VANGUARD MEMBER">Vanguard Member</option>
+                        </select>
+                    </div>
+                    <div class="id-card-preview" id="memberCard">
+                        <div class="id-card-top">
+                            <div class="id-logo-mini">[LOGO]</div>
+                            <div><strong>NATIONAL POPULIST PARTY</strong><span>OFFICIAL CITIZEN CREDENTIAL</span></div>
+                        </div>
+                        <div class="id-card-body">
+                            <p class="id-label">MEMBER NAME</p>
+                            <h4 id="displayCardName">CITIZEN PATRIOT</h4>
+                            <div class="id-meta">
+                                <div><p class="id-label">CHAPTER</p><span id="displayCardRegion">NATIONAL HQ</span></div>
+                                <div><p class="id-label">STATUS</p><span id="displayCardRank">FOUNDING PATRIOT</span></div>
+                            </div>
+                        </div>
+                        <div class="id-card-footer">
+                            <span>AUTHORIZED BY: ALEXANDER VOLKOV</span>
+                            <span id="displayCardId">ID #NPP-88412</span>
+                        </div>
+                    </div>
+                    <button class="btn-yellow full-width" onclick="generateNewId()">GENERATE NEW ID &amp; CLAIM</button>
+                </div>
+
+                <div class="hub-card">
+                    <h3>2. LIVE PLATFORM PRIORITY POLL</h3>
+                    <p>Vote on what Alexander Volkov should push on Day One in office. See real-time results.</p>
+                    <div class="poll-options" id="pollContainer">
+                        <button class="poll-btn" onclick="castVote(0)"><span>Manufacturing &amp; Tariff Protection</span><strong id="poll-pct-0">42%</strong></button>
+                        <button class="poll-btn" onclick="castVote(1)"><span>Immediate Border Enforcement</span><strong id="poll-pct-1">31%</strong></button>
+                        <button class="poll-btn" onclick="castVote(2)"><span>Eliminate Taxes on Overtime &amp; Workers</span><strong id="poll-pct-2">19%</strong></button>
+                        <button class="poll-btn" onclick="castVote(3)"><span>Term Limits &amp; Anti-Lobbying Law</span><strong id="poll-pct-3">8%</strong></button>
+                    </div>
+                    <p id="pollFeedback" class="poll-note">Click an option to cast your official citizen vote.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="store" class="store-section">
+        <div class="container">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="id-card-footer">
+                            <span>AUTHORIZED BY: ALEXANDER VOLKOV</span>
+                            <span id="displayCardId">ID #NPP-88412</span>
+                        </div>
+                    </div>
+                    <button class="btn-yellow full-width" onclick="generateNewId()">GENERATE NEW ID &amp; CLAIM</button>
+                </div>
+
+                <div class="hub-card">
+                    <h3>2. LIVE PLATFORM PRIORITY POLL</h3>
+                    <p>Vote on what Alexander Volkov should push on Day One in office. See real-time results.</p>
+                    <div class="poll-options" id="pollContainer">
+                        <button class="poll-btn" onclick="castVote(0)"><span>Manufacturing &amp; Tariff Protection</span><strong id="poll-pct-0">42%</strong></button>
+                        <button class="poll-btn" onclick="castVote(1)"><span>Immediate Border Enforcement</span><strong id="poll-pct-1">31%</strong></button>
+                        <button class="poll-btn" onclick="castVote(2)"><span>Eliminate Taxes on Overtime &amp; Workers</span><strong id="poll-pct-2">19%</strong></button>
+                        <button class="poll-btn" onclick="castVote(3)"><span>Term Limits &amp; Anti-Lobbying Law</span><strong id="poll-pct-3">8%</strong></button>
+                    </div>
+                    <p id="pollFeedback" class="poll-note">Click an option to cast your official citizen vote.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="store" class="store-section">
+        <div class="container">
+            <div class="store-header">
+                <div>
+                    <span class="section-tag">OFFICIAL MERCHANDISE</span>
+                    <h2>NPP CAMPAIGN STORE</h2>
+                    <p>100% of proceeds fund grassroots organizing. Drop your custom merch designs into the image slots below.</p>
+                </div>
+                <button class="btn-black cart-toggle" onclick="toggleCart()">
+                    YOUR CART (<span id="cartCount">0</span>) — $<span id="cartTotalTop">0</span>
+                </button>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img-slot"><span>[DROP CAP ARTWORK HERE]</span></div>
+                    <div class="product-info">
+                        <span class="badge-yellow">BESTSELLER</span>
+                        <h3>"VOLKOV FOR THE PEOPLE" CAP</h3>
+                        <p>Heavyweight black cotton twill with bold yellow embroidery.</p>
+                        <div class="product-bottom"><span class="price">$30.00</span><button class="btn-black" onclick="addToCart('Volkov For The People Cap', 30)">ADD TO CART</button></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-slot"><span>[DROP HOODIE ARTWORK HERE]</span></div>
+                    <div class="product-info">
+                        <span class="badge-black">DOMESTIC MADE</span>
+                        <h3>NPP HEAVYWEIGHT RALLY HOODIE</h3>
+                        <p>Black fleece pullover featuring the National Populist crest.</p>
+                        <div class="product-bottom"><span class="price">$55.00</span><button class="btn-black" onclick="addToCart('NPP Heavyweight Rally Hoodie', 55)">ADD TO CART</button></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-slot"><span>[DROP FLAG ARTWORK HERE]</span></div>
+                    <div class="product-info">
+                        <span class="badge-yellow">RALLY GEAR</span>
+                        <h3>3x5 FT NATIONAL POPULIST FLAG</h3>
+                        <p>Double-stitched weather-resistant banner with brass grommets.</p>
+                        <div class="product-bottom"><span class="price">$25.00</span><button class="btn-black" onclick="addToCart('3x5 Ft National Populist Flag', 25)">ADD TO CART</button></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-slot"><span>[DROP STICKER PACK ARTWORK HERE]</span></div>
+                    <div class="product-info">
+                        <span class="badge-black">STARTER PACK</span>
+                        <h3>VOLKOV 2026 BUMPER STICKER PACK (5x)</h3>
+                        <p>Vinyl weatherproof decals for trucks, laptops, and toolboxes.</p>
+                        <div class="product-bottom"><span class="price">$12.00</span><button class="btn-black" onclick="addToCart('Volkov 2026 Sticker Pack', 12)">ADD TO CART</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-header"><h3>CAMPAIGN CART</h3><button onclick="toggleCart()" class="close-btn">&times;</button></div>
+        <div id="cartItems" class="cart-items"><p class="empty-msg">Your campaign cart is currently empty.</p></div>
+        <div class="cart-footer">
+            <div class="cart-total-row"><span>TOTAL CONTRIBUTION:</span><strong>$<span id="cartTotal">0.00</span></strong></div>
+            <button class="btn-yellow full-width" onclick="checkoutCart()">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <div id="donateModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeDonateModal()">&times;</button>
+            <span class="section-tag">GRASSROOTS FUND</span>
+            <h2>FUEL THE POPULIST MOVEMENT</h2>
+            <p>We take zero corporate PAC money. Every dollar goes directly to fighting for working citizens under Alexander Volkov.</p>
+            <div class="donate-amounts">
+                <button class="amt-btn" onclick="selectAmount(15)">$15</button>
+                <button class="amt-btn active" onclick="selectAmount(35)">$35</button>
+                <button class="amt-btn" onclick="selectAmount(50)">$50</button>
+                <button class="amt-btn" onclick="selectAmount(100)">$100</button>
+                <button class="amt-btn" onclick="selectAmount(250)">$250</button>
+                <button class="amt-btn" onclick="selectAmount(500)">$500</button>
+            </div>
+            <p class="selected-amt-text">Selected Contribution: <strong>$<span id="selectedDonation">35</span></strong></p>
+            <button class="btn-black full-width" onclick="submitDonation()">COMPLETE CONTRIBUTION</button>
+        </div>
+    </div>
+
+    <footer id="join" class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo-box footer-logo-box"><span class="placeholder-tag">[YOUR LOGO HERE]</span></div>
+                <p>The National Populist Party is dedicated to national sovereignty, economic fairness, and the empowerment of everyday citizens under the leadership of Alexander Volkov.</p>
+            </div>
+            <div class="footer-links">
+                <h4>NAVIGATION</h4>
+                <ul>
+                    <li><a href="#platform">Party Platform</a></li>
+                    <li><a href="#leader">Alexander Volkov</a></li>
+                    <li><a href="#interactive">Member ID Card</a></li>
+                    <li><a href="#store">Official Store</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>HEADQUARTERS</h4>
+                <p>National Populist Committee<br>Grassroots Action Division<br>contact@nationalpopulistparty.org</p>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>PAID FOR BY THE NATIONAL POPULIST PARTY COMMITTEE. NOT AUTHORIZED BY ANY EXTERNAL CORPORATE INTEREST.</p></div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
