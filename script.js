@@ -390,3 +390,134 @@ function submitDonation() {
     alert(`Thank you for your $${currentDonation} grassroots contribution to Alexander Volkov and the National Populist Party!`);
     closeDonateModal();
 }
+// =========================================
+// 9. INSTANT CODE-GENERATED DOWNLOADS
+// =========================================
+
+// A. GENERATE 1080x1920 PHONE WALLPAPER
+function generateWallpaperPNG() {
+    const c = document.createElement('canvas');
+    c.width = 1080;
+    c.height = 1920;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#0C0D10';
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    ctx.strokeStyle = '#F5C400';
+    ctx.lineWidth = 28;
+    ctx.strokeRect(45, 45, c.width - 90, c.height - 90);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#F5C400';
+    ctx.font = 'bold 46px Arial, sans-serif';
+    ctx.fillText('NATIONAL POPULIST PARTY', 540, 520);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 115px Arial, sans-serif';
+    ctx.fillText('WORKERS', 540, 760);
+    ctx.fillText('OVER', 540, 890);
+    ctx.fillStyle = '#F5C400';
+    ctx.fillText('ELITES.', 540, 1020);
+
+    ctx.fillStyle = '#F5C400';
+    ctx.fillRect(140, 1140, 800, 110);
+    ctx.fillStyle = '#0C0D10';
+    ctx.font = 'bold 46px Arial, sans-serif';
+    ctx.fillText('ALEXANDER VOLKOV', 540, 1212);
+
+    ctx.fillStyle = '#9CA3AF';
+    ctx.font = 'bold 30px Arial, sans-serif';
+    ctx.fillText('SOVEREIGNTY • INDUSTRY • FAMILY', 540, 1420);
+
+    triggerDownload(c, 'Volkov-NPP-Phone-Wallpaper.png');
+}
+
+// B. GENERATE PRINTABLE RECRUITMENT FLYER
+function generateFlyerPNG() {
+    const c = document.createElement('canvas');
+    c.width = 1200;
+    c.height = 1600;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    ctx.fillStyle = '#0C0D10';
+    ctx.fillRect(0, 0, 1200, 320);
+    ctx.fillStyle = '#F5C400';
+    ctx.fillRect(0, 320, 1200, 24);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#F5C400';
+    ctx.font = 'bold 54px Arial, sans-serif';
+    ctx.fillText('NATIONAL POPULIST PARTY', 600, 150);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 36px Arial, sans-serif';
+    ctx.fillText('OFFICIAL GRASSROOTS MOVEMENT', 600, 225);
+
+    ctx.fillStyle = '#0C0D10';
+    ctx.font = 'bold 88px Arial, sans-serif';
+    ctx.fillText('RECLAIM OUR', 600, 520);
+    ctx.fillText('NATION & JOBS.', 600, 625);
+
+    ctx.font = 'bold 38px Arial, sans-serif';
+    ctx.fillStyle = '#374151';
+    ctx.fillText('• Protect Domestic Manufacturing & Workers', 600, 780);
+    ctx.fillText('• Secure National Borders & Sovereignty', 600, 860);
+    ctx.fillText('• Zero Tax on Overtime Pay & Tips', 600, 940);
+    ctx.fillText('• Strict Term Limits & Anti-Lobbying Law', 600, 1020);
+
+    ctx.fillStyle = '#0C0D10';
+    ctx.fillRect(100, 1160, 1000, 260);
+    ctx.fillStyle = '#F5C400';
+    ctx.font = 'bold 56px Arial, sans-serif';
+    ctx.fillText('STAND WITH ALEXANDER VOLKOV', 600, 1270);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 34px Arial, sans-serif';
+    ctx.fillText('JOIN YOUR LOCAL CHAPTER TODAY', 600, 1345);
+
+    triggerDownload(c, 'NPP-Printable-Rally-Flyer.png');
+}
+
+// C. GENERATE 4-BADGE STICKER SHEET
+function generateStickerSheetPNG() {
+    const c = document.createElement('canvas');
+    c.width = 1200;
+    c.height = 1200;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#F4F4F6';
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    const stickers = [
+        { x: 60, y: 60, bg: '#0C0D10', fg: '#F5C400', top: 'VOLKOV 2026', sub: 'FOR THE PEOPLE' },
+        { x: 630, y: 60, bg: '#F5C400', fg: '#0C0D10', top: 'NATIONAL POPULIST', sub: 'WORKERS FIRST' },
+        { x: 60, y: 630, bg: '#F5C400', fg: '#0C0D10', top: 'NATION & FAMILY', sub: 'ALEXANDER VOLKOV' },
+        { x: 630, y: 630, bg: '#0C0D10', fg: '#FFFFFF', top: 'ZERO PAC MONEY', sub: '100% GRASSROOTS' }
+    ];
+
+    ctx.textAlign = 'center';
+    stickers.forEach(s => {
+        ctx.fillStyle = s.bg;
+        ctx.fillRect(s.x, s.y, 510, 510);
+        ctx.strokeStyle = '#0C0D10';
+        ctx.lineWidth = 14;
+        ctx.strokeRect(s.x, s.y, 510, 510);
+
+        ctx.fillStyle = s.fg;
+        ctx.font = 'bold 46px Arial, sans-serif';
+        ctx.fillText(s.top, s.x + 255, s.y + 230);
+        ctx.font = 'bold 32px Arial, sans-serif';
+        ctx.fillText(s.sub, s.x + 255, s.y + 305);
+    });
+
+    triggerDownload(c, 'Volkov-NPP-Sticker-Sheet.png');
+}
+
+function triggerDownload(canvas, filename) {
+    const link = document.createElement('a');
+    link.download = filename;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+}
