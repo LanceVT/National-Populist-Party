@@ -29,7 +29,7 @@
                 <a href="#store">OFFICIAL SHOP</a>
             </nav>
             <div class="nav-actions">
-                <button class="btn-yellow" onclick="openDonateModal()">CONTRIBUTE</button>
+                <button type="button" class="btn-yellow" onclick="openDonateModal()">CONTRIBUTE</button>
             </div>
         </div>
     </header>
@@ -75,7 +75,7 @@
                     <li><strong>Border &amp; National Security:</strong> Uncompromising defense of national sovereignty and law.</li>
                     <li><strong>Anti-Corruption Reform:</strong> Term limits, lobbying bans, and full government transparency.</li>
                 </ul>
-                <button class="btn-black" onclick="scrollToSection('platform')">EXPLORE THE PLATFORM</button>
+                <button type="button" class="btn-black" onclick="scrollToSection('platform')">EXPLORE THE PLATFORM</button>
             </div>
         </div>
     </section>
@@ -97,7 +97,6 @@
             </div>
         </div>
     </section>
-
     <section id="interactive" class="hub-section">
         <div class="container">
             <div class="section-header light-text">
@@ -138,36 +137,8 @@
                         </div>
                     </div>
                     <div class="btn-row">
-                        <button class="btn-black" onclick="generateNewId()">NEW SERIAL</button>
-                        <button class="btn-yellow" onclick="downloadMemberCardPNG()">DOWNLOAD PNG ID</button>
-                    </div>
-                </div>
-
-                <div class="hub-card">
-                    <h3>2. POPULIST ALIGNMENT CHECK</h3>
-                    <p>Answer 3 questions to calculate your Volkov alignment score and unlock your rank.</p>
-                    <div id="quizBox">
-                        <div class="quiz-q">
-                            <p><strong>Q1:</strong> Strict tariffs on foreign imports to protect domestic factories?</p>
-                            <select id="q1" class="quiz-select">
-                                <option value="34">Yes — Protect domestic workers first</option>
-                                <option value="15">Only on select industries</option>
-                                <option value="0">No — Unrestricted free trade</option>
-                            </select>
-                        </div>
-                        <div class="quiz-q">
-                            <p><strong>Q2:</strong> Make overtime pay and worker tips 100% tax-free?</p>
-                                <div><p class="id-label">STATUS</p><span id="displayCardRank">FOUNDING PATRIOT</span></div>
-                            </div>
-                        </div>
-                        <div class="id-card-footer">
-                            <span>AUTHORIZED BY: ALEXANDER VOLKOV</span>
-                            <span id="displayCardId">ID #NPP-88412</span>
-                        </div>
-                    </div>
-                    <div class="btn-row">
-                        <button class="btn-black" onclick="generateNewId()">NEW SERIAL</button>
-                        <button class="btn-yellow" onclick="downloadMemberCardPNG()">DOWNLOAD PNG ID</button>
+                        <button type="button" class="btn-black" onclick="generateNewId()">NEW SERIAL</button>
+                        <button type="button" class="btn-yellow" onclick="downloadMemberCardPNG()">DOWNLOAD PNG ID</button>
                     </div>
                 </div>
 
@@ -199,12 +170,12 @@
                                 <option value="0">No — Leave the system as is</option>
                             </select>
                         </div>
-                        <button class="btn-yellow full-width" onclick="calculateQuiz()">CALCULATE ALIGNMENT &amp; UNLOCK RANK</button>
+                        <button type="button" class="btn-yellow full-width" onclick="calculateQuiz()">CALCULATE ALIGNMENT &amp; UNLOCK RANK</button>
                     </div>
                     <div id="quizResultBox" class="quiz-result" style="display:none;">
                         <h4 id="quizScoreText">100% POPULIST ALIGNMENT</h4>
                         <p id="quizRankMsg">Rank Unlocked: VOLKOV VANGUARD ELITE (Applied to your ID Card!)</p>
-                        <button class="btn-black" onclick="resetQuiz()">RETAKE CHECK</button>
+                        <button type="button" class="btn-black" onclick="resetQuiz()">RETAKE CHECK</button>
                     </div>
                 </div>
 
@@ -225,24 +196,23 @@
                         <div class="poster-stripe">STAND WITH ALEXANDER VOLKOV</div>
                         <span class="poster-city" id="displayPosterCity">NATIONAL CHAPTER</span>
                     </div>
-                    <button class="btn-yellow full-width" onclick="downloadPosterPNG()">DOWNLOAD RALLY POSTER (.PNG)</button>
+                    <button type="button" class="btn-yellow full-width" onclick="downloadPosterPNG()">DOWNLOAD RALLY POSTER (.PNG)</button>
                 </div>
 
                 <div class="hub-card">
                     <h3>4. LIVE PLATFORM PRIORITY POLL</h3>
                     <p>Vote on what Alexander Volkov should push on Day One in office.</p>
                     <div class="poll-options" id="pollContainer">
-                        <button class="poll-btn" onclick="castVote(0)"><span>Manufacturing &amp; Tariff Protection</span><strong id="poll-pct-0">42%</strong></button>
-                        <button class="poll-btn" onclick="castVote(1)"><span>Immediate Border Enforcement</span><strong id="poll-pct-1">31%</strong></button>
-                        <button class="poll-btn" onclick="castVote(2)"><span>Eliminate Taxes on Overtime &amp; Workers</span><strong id="poll-pct-2">19%</strong></button>
-                        <button class="poll-btn" onclick="castVote(3)"><span>Term Limits &amp; Anti-Lobbying Law</span><strong id="poll-pct-3">8%</strong></button>
+                        <button type="button" class="poll-btn" onclick="castVote(0)"><span>Manufacturing &amp; Tariff Protection</span><strong id="poll-pct-0">42%</strong></button>
+                        <button type="button" class="poll-btn" onclick="castVote(1)"><span>Immediate Border Enforcement</span><strong id="poll-pct-1">31%</strong></button>
+                        <button type="button" class="poll-btn" onclick="castVote(2)"><span>Eliminate Taxes on Overtime &amp; Workers</span><strong id="poll-pct-2">19%</strong></button>
+                        <button type="button" class="poll-btn" onclick="castVote(3)"><span>Term Limits &amp; Anti-Lobbying Law</span><strong id="poll-pct-3">8%</strong></button>
                     </div>
                     <p id="pollFeedback" class="poll-note">Click an option to cast your official citizen vote.</p>
                 </div>
             </div>
         </div>
     </section>
-        <!-- INSTANT CODE-GENERATED DIGITAL DOWNLOADS -->
     <section id="downloads" class="platform-section">
         <div class="container">
             <div class="section-header">
@@ -250,30 +220,27 @@
                 <h2>OFFICIAL CAMPAIGN DOWNLOADS</h2>
                 <p>Click any item below to instantly generate and download high-resolution campaign graphics straight to your device.</p>
             </div>
-
             <div class="platform-grid">
                 <div class="pillar-card">
                     <div class="pillar-num">1080x1920 HD</div>
                     <h3>VOLKOV PHONE WALLPAPER</h3>
                     <p>Official black-and-gold National Populist lockscreen formatted for iPhone and Android.</p>
                     <br>
-                    <button class="btn-black full-width" onclick="generateWallpaperPNG()">DOWNLOAD WALLPAPER (.PNG)</button>
+                    <button type="button" class="btn-black full-width" onclick="generateWallpaperPNG()">DOWNLOAD WALLPAPER (.PNG)</button>
                 </div>
-
                 <div class="pillar-card">
                     <div class="pillar-num">PRINT READY</div>
                     <h3>GRASSROOTS RECRUITMENT FLYER</h3>
                     <p>High-contrast printable recruitment sheet ready for home printers and community boards.</p>
                     <br>
-                    <button class="btn-black full-width" onclick="generateFlyerPNG()">DOWNLOAD FLYER (.PNG)</button>
+                    <button type="button" class="btn-black full-width" onclick="generateFlyerPNG()">DOWNLOAD FLYER (.PNG)</button>
                 </div>
-
                 <div class="pillar-card">
                     <div class="pillar-num">4-PACK SHEET</div>
                     <h3>PRINTABLE BUMPER STICKER SHEET</h3>
                     <p>Four official Volkov &amp; NPP badge decals arranged on one sheet for sticker paper.</p>
                     <br>
-                    <button class="btn-black full-width" onclick="generateStickerSheetPNG()">DOWNLOAD STICKERS (.PNG)</button>
+                    <button type="button" class="btn-black full-width" onclick="generateStickerSheetPNG()">DOWNLOAD STICKERS (.PNG)</button>
                 </div>
             </div>
         </div>
@@ -287,7 +254,7 @@
                     <h2>NPP CAMPAIGN STORE</h2>
                     <p>100% of proceeds fund grassroots organizing. Drop your custom merch designs into the image slots below.</p>
                 </div>
-                <button class="btn-black cart-toggle" onclick="toggleCart()">
+                <button type="button" class="btn-black cart-toggle" onclick="toggleCart()">
                     YOUR CART (<span id="cartCount">0</span>) — $<span id="cartTotalTop">0</span>
                 </button>
             </div>
@@ -298,7 +265,7 @@
                         <span class="badge-yellow">BESTSELLER</span>
                         <h3>"VOLKOV FOR THE PEOPLE" CAP</h3>
                         <p>Heavyweight black cotton twill with bold yellow embroidery.</p>
-                        <div class="product-bottom"><span class="price">$30.00</span><button class="btn-black" onclick="addToCart('Volkov For The People Cap', 30)">ADD TO CART</button></div>
+                        <div class="product-bottom"><span class="price">$30.00</span><button type="button" class="btn-black" onclick="addToCart('Volkov For The People Cap', 30)">ADD TO CART</button></div>
                     </div>
                 </div>
                 <div class="product-card">
@@ -307,7 +274,7 @@
                         <span class="badge-black">DOMESTIC MADE</span>
                         <h3>NPP HEAVYWEIGHT RALLY HOODIE</h3>
                         <p>Black fleece pullover featuring the National Populist crest.</p>
-                        <div class="product-bottom"><span class="price">$55.00</span><button class="btn-black" onclick="addToCart('NPP Heavyweight Rally Hoodie', 55)">ADD TO CART</button></div>
+                        <div class="product-bottom"><span class="price">$55.00</span><button type="button" class="btn-black" onclick="addToCart('NPP Heavyweight Rally Hoodie', 55)">ADD TO CART</button></div>
                     </div>
                 </div>
                 <div class="product-card">
@@ -316,7 +283,7 @@
                         <span class="badge-yellow">RALLY GEAR</span>
                         <h3>3x5 FT NATIONAL POPULIST FLAG</h3>
                         <p>Double-stitched weather-resistant banner with brass grommets.</p>
-                        <div class="product-bottom"><span class="price">$25.00</span><button class="btn-black" onclick="addToCart('3x5 Ft National Populist Flag', 25)">ADD TO CART</button></div>
+                        <div class="product-bottom"><span class="price">$25.00</span><button type="button" class="btn-black" onclick="addToCart('3x5 Ft National Populist Flag', 25)">ADD TO CART</button></div>
                     </div>
                 </div>
                 <div class="product-card">
@@ -325,7 +292,7 @@
                         <span class="badge-black">STARTER PACK</span>
                         <h3>VOLKOV 2026 BUMPER STICKER PACK (5x)</h3>
                         <p>Vinyl weatherproof decals for trucks, laptops, and toolboxes.</p>
-                        <div class="product-bottom"><span class="price">$12.00</span><button class="btn-black" onclick="addToCart('Volkov 2026 Sticker Pack', 12)">ADD TO CART</button></div>
+                        <div class="product-bottom"><span class="price">$12.00</span><button type="button" class="btn-black" onclick="addToCart('Volkov 2026 Sticker Pack', 12)">ADD TO CART</button></div>
                     </div>
                 </div>
             </div>
@@ -333,60 +300,30 @@
     </section>
 
     <div id="cartDrawer" class="cart-drawer">
-        <div class="cart-header"><h3>CAMPAIGN CART</h3><button onclick="toggleCart()" class="close-btn">&times;</button></div>
+        <div class="cart-header"><h3>CAMPAIGN CART</h3><button type="button" onclick="toggleCart()" class="close-btn">&times;</button></div>
         <div id="cartItems" class="cart-items"><p class="empty-msg">Your campaign cart is currently empty.</p></div>
         <div class="cart-footer">
             <div class="cart-total-row"><span>TOTAL CONTRIBUTION:</span><strong>$<span id="cartTotal">0.00</span></strong></div>
-            <button class="btn-yellow full-width" onclick="checkoutCart()">PROCEED TO CHECKOUT</button>
+            <button type="button" class="btn-yellow full-width" onclick="checkoutCart()">PROCEED TO CHECKOUT</button>
         </div>
     </div>
 
     <div id="donateModal" class="modal">
         <div class="modal-content">
-            <button class="close-modal" onclick="closeDonateModal()">&times;</button>
-            <span class="section-tag">GRASSROOTS FUND</span>
-            <h2>FUEL THE POPULIST MOVEMENT</h2>
-                        <div class="product-bottom"><span class="price">$25.00</span><button class="btn-black" onclick="addToCart('3x5 Ft National Populist Flag', 25)">ADD TO CART</button></div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-img-slot"><span>[DROP STICKER PACK ARTWORK HERE]</span></div>
-                    <div class="product-info">
-                        <span class="badge-black">STARTER PACK</span>
-                        <h3>VOLKOV 2026 BUMPER STICKER PACK (5x)</h3>
-                        <p>Vinyl weatherproof decals for trucks, laptops, and toolboxes.</p>
-                        <div class="product-bottom"><span class="price">$12.00</span><button class="btn-black" onclick="addToCart('Volkov 2026 Sticker Pack', 12)">ADD TO CART</button></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div id="cartDrawer" class="cart-drawer">
-        <div class="cart-header"><h3>CAMPAIGN CART</h3><button onclick="toggleCart()" class="close-btn">&times;</button></div>
-        <div id="cartItems" class="cart-items"><p class="empty-msg">Your campaign cart is currently empty.</p></div>
-        <div class="cart-footer">
-            <div class="cart-total-row"><span>TOTAL CONTRIBUTION:</span><strong>$<span id="cartTotal">0.00</span></strong></div>
-            <button class="btn-yellow full-width" onclick="checkoutCart()">PROCEED TO CHECKOUT</button>
-        </div>
-    </div>
-
-    <div id="donateModal" class="modal">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeDonateModal()">&times;</button>
+            <button type="button" class="close-modal" onclick="closeDonateModal()">&times;</button>
             <span class="section-tag">GRASSROOTS FUND</span>
             <h2>FUEL THE POPULIST MOVEMENT</h2>
             <p>We take zero corporate PAC money. Every dollar goes directly to fighting for working citizens under Alexander Volkov.</p>
             <div class="donate-amounts">
-                <button class="amt-btn" onclick="selectAmount(15)">$15</button>
-                <button class="amt-btn active" onclick="selectAmount(35)">$35</button>
-                <button class="amt-btn" onclick="selectAmount(50)">$50</button>
-                <button class="amt-btn" onclick="selectAmount(100)">$100</button>
-                <button class="amt-btn" onclick="selectAmount(250)">$250</button>
-                <button class="amt-btn" onclick="selectAmount(500)">$500</button>
+                <button type="button" class="amt-btn" onclick="selectAmount(15)">$15</button>
+                <button type="button" class="amt-btn active" onclick="selectAmount(35)">$35</button>
+                <button type="button" class="amt-btn" onclick="selectAmount(50)">$50</button>
+                <button type="button" class="amt-btn" onclick="selectAmount(100)">$100</button>
+                <button type="button" class="amt-btn" onclick="selectAmount(250)">$250</button>
+                <button type="button" class="amt-btn" onclick="selectAmount(500)">$500</button>
             </div>
             <p class="selected-amt-text">Selected Contribution: <strong>$<span id="selectedDonation">35</span></strong></p>
-            <button class="btn-black full-width" onclick="submitDonation()">COMPLETE CONTRIBUTION</button>
+            <button type="button" class="btn-black full-width" onclick="submitDonation()">COMPLETE CONTRIBUTION</button>
         </div>
     </div>
 
@@ -413,6 +350,10 @@
         <div class="footer-bottom"><p>PAID FOR BY THE NATIONAL POPULIST PARTY COMMITTEE. NOT AUTHORIZED BY ANY EXTERNAL CORPORATE INTEREST.</p></div>
     </footer>
 
+    <script src="armory.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
+
+
+    
