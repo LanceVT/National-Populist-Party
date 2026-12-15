@@ -5,7 +5,7 @@
 // 1. DROP YOUR IBISPAINT FILENAMES HERE WHENEVER YOU UPLOAD THEM TO GITHUB
 // Leave as '' (empty quotes) until you upload that PNG to your repo.
 var CUSTOM_ART = {
-    navbarLogo: '',       // e.g. 'logo.png'
+    navbarLogo: 'IMG_7307.jpeg',       // e.g. 'logo.png'
     heroEmblem: '',       // e.g. 'emblem.png'
     volkovPortrait: '',   // e.g. 'volkov.png'
     merchCap: '',         // e.g. 'cap.png'
